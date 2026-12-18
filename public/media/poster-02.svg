@@ -1,0 +1,19 @@
+<svg width="1600" height="1200" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#10131A" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1200" fill="#F4F1EA"/>
+  <rect width="1600" height="1200" fill="url(#grid)"/>
+  <rect x="0" y="0" width="520" height="1200" fill="#C2185B"/>
+  <circle cx="1040" cy="500" r="320" fill="#1B3FA0"/>
+  <circle cx="1040" cy="500" r="170" fill="#F4F1EA"/>
+  <circle cx="1040" cy="500" r="84" fill="#10131A"/>
+  <polygon points="520,900 1600,700 1600,780 520,980" fill="#10131A"/>
+  <rect x="60" y="70" width="90" height="90" fill="#F4F1EA"/>
+  <rect x="60" y="980" width="400" height="18" fill="#F4F1EA" opacity=".9"/>
+  <rect x="60" y="1014" width="280" height="18" fill="#F4F1EA" opacity=".45"/>
+  <rect x="1400" y="80" width="130" height="130" fill="#10131A"/>
+  <rect x="1440" y="120" width="50" height="50" fill="#F4F1EA"/>
+</svg>

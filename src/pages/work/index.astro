@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const counts = {
+  all: projects.length,
+  image: projects.filter((p) => p.data.mediaType === 'image').length,
+  video: projects.filter((p) => p.data.mediaType === 'video').length,
+  site: projects.filter((p) => p.data.mediaType === 'site').length,
+};
+
+const filters = [
+  { key: 'all', label: 'All', count: counts.all },
+  { key: 'image', label: 'Images', count: counts.image },
+  { key: 'video', label: 'Video', count: counts.video },
+  { key: 'site', label: 'Websites', count: counts.site },
+];
+---
+
+<Base
+  title="Work — Atlas"
+  description="Case studies from Henry de Castro — poster series, motion work, and website showcases."
+>
+  <header class="page-head container">
+    <p class="eyebrow">Work</p>
+    <h1 class="display page-title">Selected<br />work.</h1>
+    <p class="lede">
+      Images, video, and websites. Every piece is a case study — the problem, the direction I
+      pointed it, and what came out the other side.
+    </p>
+  </header>
+
+  <section class="container section" style="padding-top: var(--sp-6)">
+    <div class="filters" role="group" aria-label="Filter projects by media type">
+      {
+        filters.map((filter) => (
+          <button
+            class="filter"
+            type="button"
+            data-filter={filter.key}
+            aria-pressed={filter.key === 'all' ? 'true' : 'false'}
+          >
+            {filter.label} ({filter.count})
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="grid" id="project-grid">
+      {
+        projects.map((project) => (
+          <div data-media-type={project.data.mediaType}>
+            <ProjectCard project={project} />
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="empty" data-empty hidden>Nothing in this medium yet — try another filter.</p>
+  </section>
+</Base>
+
+<script>
+  if (!(window as any).__atlasFiltersBound) {
+    (window as any).__atlasFiltersBound = true;
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element | null;
+      const button = target?.closest<HTMLButtonElement>('[data-filter]');
+      if (!button) return;
+
+      const type = button.dataset.filter ?? 'all';
+
+      document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === button));
+      });
+
+      let visible = 0;
+      document.querySelectorAll<HTMLElement>('[data-media-type]').forEach((el) => {
+        const show = type === 'all' || el.dataset.mediaType === type;
+        el.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      const empty = document.querySelector<HTMLElement>('[data-empty]');
+      if (empty) empty.hidden = visible > 0;
+    });
+  }
+</script>

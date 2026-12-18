@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, year, role, cover, mediaType } = project.data;
+
+const labels: Record<string, string> = {
+  image: 'Image',
+  video: 'Video',
+  site: 'Site',
+};
+---
+
+<a class="card" href={`/work/${project.id}/`}>
+  <div class="card-media ratio-16x10">
+    <img src={cover} alt={`${title} — cover`} width="1600" height="1000" loading="lazy" decoding="async" />
+    <span class="badge">{labels[mediaType]}</span>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title">{title}</h3>
+    <p class="card-summary">{summary}</p>
+    <div class="card-meta mono">
+      <span>{year}</span>
+      <span>{role}</span>
+    </div>
+    <span class="card-arrow">View case →</span>
+  </div>
+</a>

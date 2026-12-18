@@ -1,0 +1,172 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { displayUrl } from '../lib/utils';
+
+interface Props {
+  media: CollectionEntry<'projects'>['data']['media'];
+}
+
+const { media } = Astro.props;
+---
+
+<div class="media-stack">
+  {
+    media.map((item) => {
+      if (item.type === 'image') {
+        return (
+          <figure class="media-figure">
+            <button
+              class="media-frame ratio-4x3 media-zoom"
+              type="button"
+              data-lightbox
+              data-src={item.src}
+              data-alt={item.alt}
+              data-caption={item.caption ?? item.alt}
+              aria-label={`Open image larger: ${item.alt}`}
+            >
+              <img src={item.src} alt={item.alt} width="1600" height="1200" loading="lazy" decoding="async" />
+            </button>
+            {item.caption && <figcaption class="media-caption">↳ {item.caption}</figcaption>}
+          </figure>
+        );
+      }
+
+      if (item.type === 'video') {
+        const poster = item.poster ?? `https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`;
+        return (
+          <figure class="media-figure">
+            <div class="video-embed ratio-16x9">
+              <button
+                class="video-facade"
+                type="button"
+                data-youtube={item.youtubeId}
+                data-title={item.title}
+                aria-label={`Play video: ${item.title}`}
+              >
+                <img src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+                <span class="play" aria-hidden="true">
+                  <span>
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.5v13l11-6.5Z" />
+                    </svg>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <figcaption class="media-caption">↳ Video · {item.title}</figcaption>
+          </figure>
+        );
+      }
+
+      // type === 'site'
+      return (
+        <figure class="media-figure">
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dot" />
+              <span class="browser-dot" />
+              <span class="browser-dot" />
+              <span class="browser-url">{displayUrl(item.url)}</span>
+            </div>
+            <button
+              class="media-zoom media-zoom-site"
+              type="button"
+              data-lightbox
+              data-src={item.screenshot}
+              data-alt={`${item.title} — website screenshot`}
+              data-caption={item.title}
+              aria-label={`Open screenshot larger: ${item.title}`}
+            >
+              <img src={item.screenshot} alt={`${item.title} — screenshot`} width="1600" height="1000" loading="lazy" decoding="async" />
+            </button>
+          </div>
+          <figcaption class="media-caption site-caption">
+            <span>↳ Website · {item.title}</span>
+            <a class="link mono" href={item.url} target="_blank" rel="noopener noreferrer">Visit ↗</a>
+          </figcaption>
+        </figure>
+      );
+    })
+  }
+</div>
+
+<script>
+  if (!(window as any).__atlasVideoBound) {
+    (window as any).__atlasVideoBound = true;
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element | null;
+      const button = target?.closest<HTMLButtonElement>('[data-youtube]');
+      if (!button) return;
+
+      const wrap = button.closest('.video-embed');
+      const id = button.dataset.youtube;
+      const title = button.dataset.title ?? 'Video';
+      if (!wrap || !id) return;
+
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      iframe.title = title;
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      wrap.replaceChildren(iframe);
+    });
+  }
+</script>
+
+<style>
+  .media-stack {
+    display: grid;
+    gap: var(--sp-6);
+    margin-block: var(--sp-6);
+  }
+
+  .media-figure {
+    margin: 0;
+  }
+
+  .media-zoom {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+  }
+
+  .media-zoom-site {
+    display: block;
+    width: 100%;
+  }
+
+  .media-zoom:hover img {
+    transform: scale(1.015);
+  }
+
+  .media-zoom img {
+    transition: transform var(--dur-3) var(--ease);
+  }
+
+  .site-caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .video-embed {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .video-embed :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

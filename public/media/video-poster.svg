@@ -1,0 +1,20 @@
+<svg width="1600" height="900" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#F2F4F8" opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#0A1428"/>
+  <rect width="1600" height="900" fill="url(#dots)"/>
+  <g stroke="#22E1FF" stroke-width="4" opacity=".55">
+    <path d="M120 620 L240 560 L360 600 L480 520 L600 570 L720 500"/>
+    <path d="M120 700 L240 660 L360 690 L480 630 L600 670 L720 620" opacity=".5"/>
+    <path d="M120 780 L240 750 L360 770 L480 730 L600 760 L720 720" opacity=".3"/>
+  </g>
+  <polygon points="880,180 1500,450 880,720" fill="none" stroke="#FF2E88" stroke-width="6"/>
+  <polygon points="960,290 1280,450 960,610" fill="#22E1FF"/>
+  <rect x="88" y="88" width="220" height="44" fill="#22E1FF"/>
+  <rect x="88" y="88" width="60" height="44" fill="#FF2E88"/>
+  <rect x="1200" y="800" width="300" height="8" fill="#F2F4F8" opacity=".35"/>
+  <rect x="1200" y="800" width="170" height="8" fill="#22E1FF"/>
+</svg>

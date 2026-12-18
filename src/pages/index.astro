@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../lib/utils';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((project) => project.data.featured).slice(0, 3);
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const recent = posts.slice(0, 3);
+---
+
+<Base title="Atlas — Henry de Castro · Design & code with direction">
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow rise">Atlas · Portfolio + field notes</p>
+      <h1 class="display hero-title rise-2">
+        Pointing<br />
+        the right<br />
+        direction.
+      </h1>
+      <p class="lede rise-3" style="margin-top: var(--sp-5)">
+        I'm Henry de Castro — I design interfaces and build the front-end that ships them. This is
+        where the work lives, and where I write down what I learn along the way.
+      </p>
+      <div class="btn-row rise-3">
+        <a class="btn btn-primary" href="/work">See the work</a>
+        <a class="btn" href="/blog">Read the blog</a>
+      </div>
+      <div class="hero-meta mono rise-3">
+        <span>Henry de Castro</span>
+        <span>Design · Front-end</span>
+        <span>Open to work</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 class="section-title">Things pointed somewhere.</h2>
+        </div>
+        <a class="link-arrow" href="/work">All work →</a>
+      </div>
+      <div class="grid">
+        {featured.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Recent writing</p>
+          <h2 class="section-title">Field notes.</h2>
+        </div>
+        <a class="link-arrow" href="/blog">All posts →</a>
+      </div>
+
+      {
+        recent.length > 0 ? (
+          <div class="post-list">
+            {recent.map((post) => (
+              <a class="post-item" href={`/blog/${post.id}/`}>
+                <span class="post-date">{formatDate(post.data.date)}</span>
+                <span>
+                  <h3 class="post-title">{post.data.title}</h3>
+                  <p class="post-desc">{post.data.description}</p>
+                </span>
+                <span class="link-arrow">Read →</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="empty">No posts published yet — the first one is on its way.</p>
+        )
+      }
+    </div>
+  </section>
+</Base>

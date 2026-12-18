@@ -1,0 +1,106 @@
+---
+// Global image lightbox. Any element with [data-lightbox] and data-src opens it.
+---
+
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <figure class="lightbox-figure">
+    <img class="lightbox-img" alt="" />
+    <figcaption class="lightbox-caption mono"></figcaption>
+  </figure>
+  <button class="lightbox-close mono" type="button" data-lightbox-close>Close ✕</button>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+
+  if (dialog && !(window as any).__atlasLightboxBound) {
+    (window as any).__atlasLightboxBound = true;
+
+    const img = dialog.querySelector<HTMLImageElement>('.lightbox-img')!;
+    const caption = dialog.querySelector<HTMLElement>('.lightbox-caption')!;
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element | null;
+
+      if (target?.closest('[data-lightbox-close]')) {
+        dialog.close();
+        return;
+      }
+
+      const trigger = target?.closest<HTMLElement>('[data-lightbox]');
+      if (!trigger) return;
+
+      img.src = trigger.dataset.src ?? '';
+      img.alt = trigger.dataset.alt ?? '';
+      caption.textContent = trigger.dataset.caption ?? '';
+      dialog.showModal();
+    });
+
+    // click on the backdrop closes
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: clamp(1rem, 4vw, 3rem);
+    background: transparent;
+    border: 0;
+    color: var(--text);
+    place-items: center;
+  }
+
+  .lightbox[open] {
+    display: grid;
+  }
+
+  .lightbox::backdrop {
+    background: rgb(4 8 18 / 0.82);
+    backdrop-filter: blur(6px);
+  }
+
+  .lightbox-figure {
+    margin: 0;
+    display: grid;
+    gap: var(--sp-3);
+    justify-items: center;
+    max-width: min(1100px, 92vw);
+  }
+
+  .lightbox-img {
+    max-height: 76vh;
+    width: auto;
+    border: 1px solid var(--line-strong, #34507f);
+    background: var(--surface);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  }
+
+  .lightbox-caption {
+    color: var(--muted);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: var(--sp-4);
+    right: var(--sp-4);
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--line-strong, #34507f);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .lightbox-close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>

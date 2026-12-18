@@ -1,0 +1,99 @@
+/* ==========================================================================
+   ATLAS — design tokens
+   One system, two modes. Light = "Daylight Archive", dark = "Dark Hour".
+   Every color decision lives here. Nothing downstream should hard-code hex.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* palette — light */
+  --bg: #f4f1ea;
+  --bg-elev: #ece8de;
+  --surface: #ffffff;
+  --surface-2: #f0ece3;
+  --text: #10131a;
+  --muted: #5c5f6b;
+  --line: #d8d3c6;
+  --line-strong: #b9b2a1;
+  --accent: #1b3fa0;
+  --accent-2: #c2185b;
+  --on-accent: #ffffff;
+  --halftone: rgb(16 19 26 / 0.1);
+  --shadow: 0 1px 0 rgb(16 19 26 / 0.06), 0 18px 40px -28px rgb(16 19 26 / 0.45);
+
+  /* type */
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  --display: clamp(3.25rem, 9vw, 8.5rem);
+
+  /* space + layout */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+  --sp-9: 7rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --measure: 68ch;
+  --max: 1240px;
+
+  /* shape + motion */
+  --cut: 18px;
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 260ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-snap: cubic-bezier(0.2, 1.2, 0.3, 1);
+}
+
+/* palette — dark */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0a1428;
+  --bg-elev: #0e1b33;
+  --surface: #101d38;
+  --surface-2: #16264a;
+  --text: #f2f4f8;
+  --muted: #9aa6bf;
+  --line: #23365c;
+  --line-strong: #34507f;
+  --accent: #22e1ff;
+  --accent-2: #ff2e88;
+  --on-accent: #06101f;
+  --halftone: rgb(242 244 248 / 0.12);
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.35), 0 24px 56px -28px rgb(0 0 0 / 0.85);
+}
+
+/* follow the OS when the visitor has not chosen explicitly */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --bg: #0a1428;
+    --bg-elev: #0e1b33;
+    --surface: #101d38;
+    --surface-2: #16264a;
+    --text: #f2f4f8;
+    --muted: #9aa6bf;
+    --line: #23365c;
+    --line-strong: #34507f;
+    --accent: #22e1ff;
+    --accent-2: #ff2e88;
+    --on-accent: #06101f;
+    --halftone: rgb(242 244 248 / 0.12);
+    --shadow: 0 1px 0 rgb(0 0 0 / 0.35), 0 24px 56px -28px rgb(0 0 0 / 0.85);
+  }
+}
