@@ -1,0 +1,595 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T05:16:22.325Z",
+  "title": "Design System: Atlas",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f4f1ea",
+        "tonalRamp": [
+          "#0c0b09",
+          "#2a2925",
+          "#4a4742",
+          "#6b6963",
+          "#8f8c86",
+          "#b3b1ab",
+          "#d6d4cf",
+          "#f0eeeb"
+        ]
+      },
+      "paper-shade": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "canonical": "#ece8de",
+        "tonalRamp": [
+          "#0c0b08",
+          "#2b2923",
+          "#4a4740",
+          "#6c6960",
+          "#8f8c83",
+          "#b4b1a8",
+          "#d7d4cd",
+          "#f0eeea"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#292929",
+          "#484848",
+          "#696969",
+          "#8c8c8c",
+          "#b1b1b1",
+          "#d4d4d4",
+          "#eeeeee"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Paper Deep",
+        "canonical": "#f0ece3",
+        "tonalRamp": [
+          "#0c0b08",
+          "#2b2924",
+          "#4a4741",
+          "#6c6961",
+          "#8f8c84",
+          "#b4b1a9",
+          "#d7d4ce",
+          "#f0eeea"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#10131a",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#26292e",
+          "#44484f",
+          "#656972",
+          "#888c96",
+          "#adb1ba",
+          "#d1d4dc",
+          "#eceef3"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#5c5f6b",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#272830",
+          "#454751",
+          "#656874",
+          "#888c98",
+          "#adb0bd",
+          "#d1d4de",
+          "#eceef5"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d8d3c6",
+        "tonalRamp": [
+          "#0d0b07",
+          "#2b2922",
+          "#4b473e",
+          "#6d695d",
+          "#908c80",
+          "#b5b1a5",
+          "#d8d4cb",
+          "#f1eee8"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#b9b2a1",
+        "tonalRamp": [
+          "#0d0b06",
+          "#2c281f",
+          "#4d473a",
+          "#6f6859",
+          "#928c7c",
+          "#b7b1a1",
+          "#d9d4c7",
+          "#f1eee6"
+        ]
+      },
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "canonical": "#1b3fa0",
+        "tonalRamp": [
+          "#010629",
+          "#0a2161",
+          "#1e3f95",
+          "#3962c4",
+          "#5a87ed",
+          "#8bb0fd",
+          "#c0d4fe",
+          "#e7efff"
+        ]
+      },
+      "magenta": {
+        "role": "secondary",
+        "displayName": "Magenta",
+        "canonical": "#c2185b",
+        "tonalRamp": [
+          "#1e0007",
+          "#510221",
+          "#840b3c",
+          "#b2305b",
+          "#dc587d",
+          "#f98aa4",
+          "#ffc1cd",
+          "#fee8ec"
+        ]
+      },
+      "on-cobalt": {
+        "role": "neutral",
+        "displayName": "On Cobalt",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#292929",
+          "#484848",
+          "#696969",
+          "#8c8c8c",
+          "#b1b1b1",
+          "#d4d4d4",
+          "#eeeeee"
+        ]
+      },
+      "navy": {
+        "role": "neutral",
+        "displayName": "Navy",
+        "canonical": "#0a1428",
+        "tonalRamp": [
+          "#070b13",
+          "#212938",
+          "#3d485d",
+          "#5c6982",
+          "#7f8da7",
+          "#a4b2cb",
+          "#cad5e9",
+          "#e8effc"
+        ]
+      },
+      "navy-raised": {
+        "role": "neutral",
+        "displayName": "Navy Raised",
+        "canonical": "#0e1b33",
+        "tonalRamp": [
+          "#060b15",
+          "#1f293b",
+          "#3a4860",
+          "#596986",
+          "#7c8dab",
+          "#a1b2cf",
+          "#c7d5ed",
+          "#e6effe"
+        ]
+      },
+      "navy-card": {
+        "role": "neutral",
+        "displayName": "Navy Card",
+        "canonical": "#101d38",
+        "tonalRamp": [
+          "#060b16",
+          "#1f293d",
+          "#3a4863",
+          "#596989",
+          "#7b8cae",
+          "#a1b2d2",
+          "#c7d5ef",
+          "#e7effe"
+        ]
+      },
+      "navy-inset": {
+        "role": "neutral",
+        "displayName": "Navy Inset",
+        "canonical": "#16264a",
+        "tonalRamp": [
+          "#050b18",
+          "#1c2842",
+          "#36476a",
+          "#556891",
+          "#778cb7",
+          "#9db1da",
+          "#c4d5f6",
+          "#e7efff"
+        ]
+      },
+      "moonlight": {
+        "role": "neutral",
+        "displayName": "Moonlight",
+        "canonical": "#f2f4f8",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#28292b",
+          "#46484b",
+          "#67696c",
+          "#8a8c90",
+          "#afb1b4",
+          "#d3d4d7",
+          "#edeef0"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#9aa6bf",
+        "tonalRamp": [
+          "#080b13",
+          "#222937",
+          "#3e485b",
+          "#5e6980",
+          "#818ca4",
+          "#a6b1c8",
+          "#cbd4e7",
+          "#e9effb"
+        ]
+      },
+      "navy-hairline": {
+        "role": "neutral",
+        "displayName": "Navy Hairline",
+        "canonical": "#23365c",
+        "tonalRamp": [
+          "#050b19",
+          "#1b2842",
+          "#35476b",
+          "#536992",
+          "#758cb8",
+          "#9cb2db",
+          "#c3d5f7",
+          "#e6efff"
+        ]
+      },
+      "navy-hairline-strong": {
+        "role": "neutral",
+        "displayName": "Navy Hairline Strong",
+        "canonical": "#34507f",
+        "tonalRamp": [
+          "#030b1b",
+          "#162847",
+          "#2f4771",
+          "#4c699a",
+          "#6e8dc0",
+          "#95b2e2",
+          "#bdd6fd",
+          "#e6effe"
+        ]
+      },
+      "cyan": {
+        "role": "primary",
+        "displayName": "Cyan Signal",
+        "canonical": "#22e1ff",
+        "tonalRamp": [
+          "#000e12",
+          "#002f37",
+          "#06515d",
+          "#1c7585",
+          "#289cb0",
+          "#22c6e0",
+          "#7de6fb",
+          "#d0f7ff"
+        ]
+      },
+      "pink": {
+        "role": "secondary",
+        "displayName": "Pink",
+        "canonical": "#ff2e88",
+        "tonalRamp": [
+          "#1e0009",
+          "#500225",
+          "#830c42",
+          "#b13162",
+          "#da5885",
+          "#fe84aa",
+          "#fec1d1",
+          "#fde8ed"
+        ]
+      },
+      "on-cyan": {
+        "role": "neutral",
+        "displayName": "On Cyan",
+        "canonical": "#06101f",
+        "tonalRamp": [
+          "#070b12",
+          "#212935",
+          "#3d4859",
+          "#5c6a7d",
+          "#7f8da2",
+          "#a5b2c6",
+          "#cad5e5",
+          "#e8eff9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "One heavy italic uppercase headline per page: hero and page titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Roman Archivo 700 section titles such as \"Things pointed somewhere.\""
+      },
+      "article-title": {
+        "displayName": "Article Title",
+        "purpose": "Blog post titles on detail pages."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project and service card titles; post rows use the --text-xl step."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One muted intro paragraph per page head or section."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text in Space Grotesk at 17px; long-form prose at 1.72 line height and 65ch."
+      },
+      "label": {
+        "displayName": "Label / Mono",
+        "purpose": "Tracked uppercase JetBrains Mono labels: nav, buttons, badges, filters, dates, facts, captions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-light",
+        "value": "0 1px 0 rgb(16 19 26 / 0.06), 0 18px 40px -28px rgb(16 19 26 / 0.45)",
+        "purpose": "Only on .card:hover in Daylight Archive."
+      },
+      {
+        "name": "shadow-dark",
+        "value": "0 1px 0 rgb(0 0 0 / 0.35), 0 24px 56px -28px rgb(0 0 0 / 0.85)",
+        "purpose": "Only on .card:hover in Dark Hour."
+      }
+    ],
+    "motion": [
+      {
+        "name": "dur-1",
+        "value": "120ms",
+        "purpose": "Hover and color transitions."
+      },
+      {
+        "name": "dur-2",
+        "value": "180ms",
+        "purpose": "Border color, button lift and media opacity."
+      },
+      {
+        "name": "dur-3",
+        "value": "260ms",
+        "purpose": "Image zoom, theme background/color transition and card hover."
+      },
+      {
+        "name": "dur-rise",
+        "value": "480ms",
+        "purpose": "Rise-in entrance animation (0/90/180ms stagger)."
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Default easing for color, border, lift and image transitions."
+      },
+      {
+        "name": "ease-snap",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Play block scale on video facade hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-compact",
+        "value": "360px",
+        "purpose": "Nav gap tightens to 8px at max-width 360px."
+      },
+      {
+        "name": "brand-compact",
+        "value": "560px",
+        "purpose": "Brand wordmark hides and nav gap tightens to 12px at max-width 560px."
+      },
+      {
+        "name": "post-rows",
+        "value": "760px",
+        "purpose": "Post list rows expand to date / title / arrow columns from min-width 760px."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action in square mono uppercase; accent fill with on-accent text, hovers to the alternate accent.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Reach me on GitHub ↗</button>",
+      "css": ".ds-btn-primary {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.6em;\n  padding: 0.85rem 1.25rem;\n  border: 1px solid var(--accent);\n  background: var(--accent);\n  color: var(--on-accent);\n  font-family: var(--font-mono);\n  font-size: var(--text-xs);\n  line-height: 1.6;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  border-radius: 0;\n  cursor: pointer;\n  transition: border-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease), transform var(--dur-1) var(--ease);\n}\n.ds-btn-primary:hover,\n.ds-btn-primary:active {\n  background: var(--accent-2);\n  border-color: var(--accent-2);\n  color: var(--on-accent);\n  transform: translateY(-1px);\n}\n.ds-btn-primary:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action: transparent square button with a strong hairline border; border and text turn accent on hover.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Read the blog</a>",
+      "css": ".ds-btn-secondary {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.6em;\n  padding: 0.85rem 1.25rem;\n  border: 1px solid var(--line-strong);\n  background: transparent;\n  color: var(--text);\n  font-family: var(--font-mono);\n  font-size: var(--text-xs);\n  line-height: 1.6;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  text-decoration: none;\n  border-radius: 0;\n  cursor: pointer;\n  transition: border-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease), transform var(--dur-1) var(--ease);\n}\n.ds-btn-secondary:hover,\n.ds-btn-secondary:active {\n  border-color: var(--accent);\n  color: var(--accent);\n  transform: translateY(-1px);\n}\n.ds-btn-secondary:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Small stamped mono label for media type, service index and tags; the accent variant fills with the accent.",
+      "html": "<span class=\"ds-badge\">Image</span>\n<span class=\"ds-badge ds-badge-accent\">Video</span>",
+      "css": ".ds-badge {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.45em;\n  align-self: flex-start;\n  padding: 0.3rem 0.55rem;\n  background: var(--surface-2);\n  border: 1px solid var(--line);\n  color: var(--muted);\n  font-family: var(--font-mono);\n  font-size: var(--text-2xs);\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  line-height: 1;\n  border-radius: 0;\n}\n.ds-badge-accent {\n  background: var(--accent);\n  border-color: var(--accent);\n  color: var(--on-accent);\n}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "button",
+      "refersTo": "filter",
+      "description": "Square toggle chip with a 44px target; aria-pressed=true fills the accent.",
+      "html": "<button class=\"ds-filter\" type=\"button\" aria-pressed=\"true\">All (4)</button>\n<button class=\"ds-filter\" type=\"button\" aria-pressed=\"false\">Video (1)</button>",
+      "css": ".ds-filter {\n  min-height: var(--tap);\n  padding: 0.5rem 0.8rem;\n  border: 1px solid var(--line);\n  background: transparent;\n  color: var(--muted);\n  font-family: var(--font-mono);\n  font-size: var(--text-xs);\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  border-radius: 0;\n  cursor: pointer;\n  transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease);\n}\n.ds-filter:hover {\n  border-color: var(--accent);\n  color: var(--accent);\n}\n.ds-filter[aria-pressed='true'] {\n  background: var(--accent);\n  border-color: var(--accent);\n  color: var(--on-accent);\n}\n.ds-filter:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Sticky instrument bar: cut-corner brand mark, tracked mono links with a 2px active underline, and a 44px square theme toggle.",
+      "html": "<header class=\"ds-nav\">\n  <div class=\"ds-nav-inner\">\n    <a class=\"ds-brand\" href=\"#\" aria-label=\"Atlas — home\">\n      <span class=\"ds-brand-mark\" aria-hidden=\"true\">A</span>\n      <span class=\"ds-brand-word\">ATLAS</span>\n    </a>\n    <nav class=\"ds-nav-links\" aria-label=\"Primary\">\n      <a class=\"ds-nav-link ds-is-active\" href=\"#\" aria-current=\"page\">Work</a>\n      <a class=\"ds-nav-link\" href=\"#\">Blog</a>\n      <a class=\"ds-nav-link\" href=\"#\">About</a>\n    </nav>\n    <button class=\"ds-theme-toggle\" type=\"button\" aria-label=\"Dark mode\" aria-pressed=\"false\">\n      <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4.2\"></circle><path d=\"M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7\"></path></svg>\n    </button>\n  </div>\n</header>",
+      "css": ".ds-nav {\n  position: sticky;\n  top: 0;\n  z-index: 50;\n  border-bottom: 1px solid var(--line);\n  background: color-mix(in srgb, var(--bg) 86%, transparent);\n  backdrop-filter: blur(10px);\n}\n.ds-nav-inner {\n  display: flex;\n  align-items: center;\n  gap: var(--sp-5);\n  min-height: 64px;\n  max-width: var(--max);\n  margin-inline: auto;\n  padding-inline: var(--sp-4);\n}\n.ds-brand {\n  display: inline-flex;\n  flex: none;\n  align-items: center;\n  gap: 0.6rem;\n  min-height: var(--tap);\n  margin-right: auto;\n  color: var(--text);\n  text-decoration: none;\n}\n.ds-brand-mark {\n  display: grid;\n  place-items: center;\n  width: 30px;\n  height: 30px;\n  background: var(--accent);\n  color: var(--on-accent);\n  font-family: var(--font-display);\n  font-style: italic;\n  font-weight: 800;\n  font-size: 1.05rem;\n  clip-path: polygon(0 0, 70% 0, 100% 30%, 100% 100%, 0 100%);\n}\n.ds-brand-word {\n  font-family: var(--font-display);\n  font-style: italic;\n  font-weight: 800;\n  letter-spacing: 0.02em;\n  font-size: 1.05rem;\n}\n.ds-nav-links {\n  display: flex;\n  flex: 1 1 0;\n  min-width: 0;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: 0 var(--sp-2);\n}\n.ds-nav-link {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  min-height: var(--tap);\n  padding: 0.5rem 0.6rem;\n  font-family: var(--font-mono);\n  font-size: var(--text-xs);\n  line-height: 1;\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  color: var(--muted);\n  text-decoration: none;\n  transition: color var(--dur-1) var(--ease);\n}\n.ds-nav-link:hover,\n.ds-nav-link.ds-is-active {\n  color: var(--text);\n}\n.ds-nav-link.ds-is-active::after {\n  content: '';\n  position: absolute;\n  left: 0.6rem;\n  right: 0.6rem;\n  bottom: 0.4rem;\n  height: 2px;\n  background: var(--accent);\n}\n.ds-theme-toggle {\n  display: grid;\n  flex: none;\n  place-items: center;\n  width: var(--tap);\n  height: var(--tap);\n  border: 1px solid var(--line);\n  background: transparent;\n  color: var(--text);\n  border-radius: 0;\n  cursor: pointer;\n  transition: border-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease);\n}\n.ds-theme-toggle:hover {\n  border-color: var(--accent);\n  color: var(--accent);\n}\n.ds-nav a:focus-visible,\n.ds-theme-toggle:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 3px;\n}\n@media (max-width: 560px) {\n  .ds-nav-inner { gap: var(--sp-3); }\n  .ds-brand-word { display: none; }\n}"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat paper tile: 16:10 cover with type badge, title, summary, mono meta and accent arrow; lifts 3px with --shadow on hover.",
+      "html": "<a class=\"ds-card\" href=\"#\">\n  <div class=\"ds-card-media\">\n    <svg class=\"ds-card-art\" viewBox=\"0 0 160 100\" role=\"img\" aria-label=\"Abstract poster cover\">\n      <rect width=\"160\" height=\"100\" fill=\"var(--navy)\"/>\n      <circle cx=\"122\" cy=\"28\" r=\"26\" fill=\"none\" stroke=\"var(--cyan)\" stroke-opacity=\"0.55\"/>\n      <rect x=\"18\" y=\"22\" width=\"20\" height=\"5\" fill=\"var(--cyan)\"/>\n      <rect x=\"18\" y=\"32\" width=\"11\" height=\"5\" fill=\"var(--pink)\"/>\n      <rect x=\"18\" y=\"56\" width=\"38\" height=\"8\" fill=\"var(--moonlight)\"/>\n      <rect x=\"18\" y=\"68\" width=\"27\" height=\"6\" fill=\"var(--slate)\"/>\n      <path d=\"M78 100 L160 56 L160 72 L96 100 Z\" fill=\"var(--cyan)\"/>\n      <path d=\"M96 100 L160 72 L160 78 L108 100 Z\" fill=\"var(--pink)\"/>\n    </svg>\n    <span class=\"ds-badge-media\">Image</span>\n  </div>\n  <div class=\"ds-card-body\">\n    <h3 class=\"ds-card-title\">Signal Drift</h3>\n    <p class=\"ds-card-summary\">A poster series about finding a bearing when everything is noise.</p>\n    <div class=\"ds-card-meta\"><span>2026</span><span>Art direction · Design</span></div>\n    <span class=\"ds-card-arrow\">View case →</span>\n  </div>\n</a>",
+      "css": ".ds-card {\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  max-width: 340px;\n  background: var(--surface);\n  border: 1px solid var(--line);\n  color: var(--text);\n  text-decoration: none;\n  border-radius: 0;\n  transition: border-color var(--dur-2) var(--ease), transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);\n}\n.ds-card-media {\n  position: relative;\n  overflow: hidden;\n  aspect-ratio: 16 / 10;\n  background: var(--surface-2);\n  border-bottom: 1px solid var(--line);\n}\n.ds-card-art {\n  display: block;\n  width: 100%;\n  height: 100%;\n  transition: transform var(--dur-3) var(--ease);\n}\n.ds-badge-media {\n  position: absolute;\n  left: var(--sp-3);\n  bottom: var(--sp-3);\n  display: inline-flex;\n  align-items: center;\n  padding: 0.3rem 0.55rem;\n  background: var(--surface-2);\n  border: 1px solid var(--line);\n  color: var(--muted);\n  font-family: var(--font-mono);\n  font-size: var(--text-2xs);\n  letter-spacing: 0.12em;\n  text-transform: uppercase;\n  line-height: 1;\n  backdrop-filter: blur(6px);\n}\n.ds-card-body {\n  display: flex;\n  flex-direction: column;\n  gap: var(--sp-2);\n  padding: var(--sp-4);\n}\n.ds-card-title {\n  margin: 0;\n  font-family: var(--font-display);\n  font-size: 1.35rem;\n  font-weight: 700;\n  line-height: 1.05;\n  letter-spacing: -0.02em;\n}\n.ds-card-summary {\n  margin: 0;\n  color: var(--muted);\n  font-size: var(--text-sm);\n  line-height: 1.6;\n}\n.ds-card-meta {\n  display: flex;\n  gap: var(--sp-3);\n  color: var(--muted);\n  font-family: var(--font-mono);\n  font-size: var(--text-xs);\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n}\n.ds-card-arrow {\n  margin-top: auto;\n  padding-top: var(--sp-3);\n  font-family: var(--font-mono);\n  font-size: var(--text-xs);\n  letter-spacing: 0.1em;\n  text-transform: uppercase;\n  color: var(--accent);\n}\n.ds-card:hover {\n  border-color: var(--accent);\n  transform: translateY(-3px);\n  box-shadow: var(--shadow);\n}\n.ds-card:hover .ds-card-art {\n  transform: scale(1.025);\n}\n.ds-card:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Video Facade",
+      "kind": "custom",
+      "description": "Click-to-load video poster with a cut-corner accent play block; swaps to a youtube-nocookie iframe on click.",
+      "html": "<div class=\"ds-video-embed\">\n  <button class=\"ds-video-facade\" type=\"button\" aria-label=\"Play video: Sample video facade\">\n    <svg class=\"ds-video-poster\" viewBox=\"0 0 160 90\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\">\n      <rect width=\"160\" height=\"90\" fill=\"var(--navy)\"/>\n      <circle cx=\"128\" cy=\"24\" r=\"18\" fill=\"none\" stroke=\"var(--cyan)\" stroke-opacity=\"0.5\"/>\n      <rect x=\"16\" y=\"18\" width=\"24\" height=\"5\" fill=\"var(--cyan)\"/>\n      <rect x=\"16\" y=\"28\" width=\"12\" height=\"5\" fill=\"var(--pink)\"/>\n      <rect x=\"16\" y=\"44\" width=\"44\" height=\"8\" fill=\"var(--moonlight)\"/>\n      <path d=\"M0 90 L160 48 L160 62 L36 90 Z\" fill=\"var(--cyan)\" opacity=\"0.85\"/>\n      <path d=\"M24 90 L160 62 L160 68 L56 90 Z\" fill=\"var(--pink)\" opacity=\"0.9\"/>\n    </svg>\n    <span class=\"ds-play\" aria-hidden=\"true\">\n      <span class=\"ds-play-block\">\n        <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5v13l11-6.5Z\"/></svg>\n      </span>\n    </span>\n  </button>\n</div>",
+      "css": ".ds-video-embed {\n  position: relative;\n  width: 100%;\n  max-width: 420px;\n  aspect-ratio: 16 / 9;\n  overflow: hidden;\n  background: var(--media-bg);\n}\n.ds-video-facade {\n  position: relative;\n  display: block;\n  width: 100%;\n  height: 100%;\n  padding: 0;\n  border: 1px solid var(--line);\n  background: var(--media-bg);\n  border-radius: 0;\n  overflow: hidden;\n  cursor: pointer;\n}\n.ds-video-poster {\n  display: block;\n  width: 100%;\n  height: 100%;\n  opacity: 0.9;\n  transition: opacity var(--dur-2) var(--ease), transform var(--dur-3) var(--ease);\n}\n.ds-video-facade:hover .ds-video-poster,\n.ds-video-facade:active .ds-video-poster {\n  opacity: 1;\n  transform: scale(1.02);\n}\n.ds-play {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n}\n.ds-play-block {\n  display: grid;\n  place-items: center;\n  width: 68px;\n  height: 68px;\n  background: var(--accent);\n  color: var(--on-accent);\n  clip-path: polygon(0 0, 76% 0, 100% 24%, 100% 100%, 0 100%);\n  transition: transform var(--dur-2) var(--ease-snap);\n}\n.ds-video-facade:hover .ds-play-block,\n.ds-video-facade:active .ds-play-block {\n  transform: scale(1.08);\n}\n.ds-video-facade:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "name": "Browser Frame",
+      "kind": "custom",
+      "description": "Website showcase: a screenshot in a hairline browser chrome with three round dots, truncated URL and an outbound visit link; never a live iframe.",
+      "html": "<figure class=\"ds-browser-figure\">\n  <div class=\"ds-browser-frame\">\n    <div class=\"ds-browser-bar\" aria-hidden=\"true\">\n      <span class=\"ds-browser-dot\"></span>\n      <span class=\"ds-browser-dot\"></span>\n      <span class=\"ds-browser-dot\"></span>\n      <span class=\"ds-browser-url\">example.com</span>\n    </div>\n    <button class=\"ds-browser-shot\" type=\"button\" aria-label=\"Open screenshot larger: Sample website showcase\">\n      <svg viewBox=\"0 0 160 100\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\">\n        <rect width=\"160\" height=\"100\" fill=\"var(--paper)\"/>\n        <rect x=\"0\" y=\"0\" width=\"160\" height=\"11\" fill=\"var(--surface)\"/>\n        <rect x=\"6\" y=\"4\" width=\"14\" height=\"3\" fill=\"var(--ink)\"/>\n        <rect x=\"116\" y=\"4\" width=\"12\" height=\"3\" fill=\"var(--line-strong)\"/>\n        <rect x=\"132\" y=\"4\" width=\"16\" height=\"3\" fill=\"var(--line-strong)\"/>\n        <rect x=\"12\" y=\"25\" width=\"78\" height=\"12\" fill=\"var(--ink)\"/>\n        <rect x=\"12\" y=\"42\" width=\"92\" height=\"4\" fill=\"var(--muted)\"/>\n        <rect x=\"12\" y=\"49\" width=\"70\" height=\"4\" fill=\"var(--muted)\"/>\n        <rect x=\"12\" y=\"60\" width=\"34\" height=\"10\" fill=\"var(--cobalt)\"/>\n        <rect x=\"100\" y=\"24\" width=\"48\" height=\"46\" fill=\"var(--cobalt)\"/>\n        <path d=\"M100 70 L148 34 L148 70 Z\" fill=\"var(--magenta)\" opacity=\"0.85\"/>\n      </svg>\n    </button>\n  </div>\n  <figcaption class=\"ds-browser-caption\">\n    <span class=\"ds-browser-label\">↳ Website · Sample website showcase</span>\n    <a class=\"ds-browser-visit\" href=\"#\">Visit ↗</a>\n  </figcaption>\n</figure>",
+      "css": ".ds-browser-figure {\n  margin: 0;\n  width: 100%;\n  max-width: 420px;\n}\n.ds-browser-frame {\n  border: 1px solid var(--line);\n  background: var(--surface);\n}\n.ds-browser-bar {\n  display: flex;\n  align-items: center;\n  gap: 0.4rem;\n  padding: 0.55rem 0.75rem;\n  border-bottom: 1px solid var(--line);\n  background: var(--surface-2);\n}\n.ds-browser-dot {\n  width: 8px;\n  height: 8px;\n  border-radius: 50%;\n  background: var(--line-strong);\n}\n.ds-browser-url {\n  margin-left: var(--sp-3);\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  color: var(--muted);\n  font-family: var(--font-mono);\n  font-size: var(--text-2xs);\n}\n.ds-browser-shot {\n  display: block;\n  width: 100%;\n  padding: 0;\n  border: 0;\n  background: none;\n  cursor: zoom-in;\n}\n.ds-browser-shot svg {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16 / 10;\n  transition: transform var(--dur-3) var(--ease);\n}\n.ds-browser-shot:hover svg,\n.ds-browser-shot:active svg {\n  transform: scale(1.015);\n}\n.ds-browser-shot:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 3px;\n}\n.ds-browser-caption {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: var(--sp-2) var(--sp-4);\n  margin-top: var(--sp-2);\n  color: var(--muted);\n  font-family: var(--font-mono);\n  font-size: var(--text-2xs);\n  letter-spacing: 0.06em;\n}\n.ds-browser-visit {\n  padding-block: var(--sp-2);\n  margin-block: calc(var(--sp-2) * -1);\n  color: var(--accent);\n  font-family: var(--font-mono);\n  font-size: var(--text-xs);\n  letter-spacing: 0.08em;\n  text-transform: uppercase;\n  text-decoration: underline;\n  text-decoration-thickness: 1px;\n  text-underline-offset: 0.22em;\n  transition: color var(--dur-1) var(--ease);\n}\n.ds-browser-visit:hover,\n.ds-browser-visit:active {\n  color: var(--accent-2);\n}\n.ds-browser-visit:focus-visible {\n  outline: 2px solid var(--accent);\n  outline-offset: 3px;\n}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Chill in the Chaos",
+    "overview": "Atlas plays the energy of a game menu at low volume. Cut corners, numbered entries, high-contrast ink and one electric accent borrow the structure of Persona 3 Reload–style UI, then hold it at a relaxed volume: calm paper or deep navy fields, hairline rules, one heavy italic headline, and a single accent that never covers more than a tenth of the screen. \"Loud but not too loud\" is a budget, not a mood: the loud parts work because the quiet parts hold still.\n\nOne semantic token set runs two modes. **Daylight Archive** is warm paper, ink and cobalt with magenta as the alternate; **Dark Hour** is deep navy, moonlight text and cyan with hot pink as the alternate. The choice persists in `localStorage` and otherwise follows the OS. Type does most of the talking: Archivo Variable in heavy italic uppercase for display, quiet Inter Variable for reading, and 12px JetBrains Mono for the tracked label system on navigation, buttons, badges, dates and meta (eyebrows above headings were removed). Surfaces are square, flat and hairline-ruled; the only shapes that break the grid are the 18px cut corners on media and the halftone dot texture.\n\nConfirmed anti-references, off-limits in every pass: the **generic AI portfolio kit** (white cards, thin gray borders, one blue accent, purple/blue gradients, glow, sparkles, rounded pills), the **neo-brutalist shout** (hard offset shadows, clashing neon blocks, rotated body text, raw comic energy), and **corporate consultancy** (stock photography, navy-and-gold trust signals, rounded buttons, testimonial walls).",
+    "keyCharacteristics": [
+      "Two-mode palette: Daylight Archive (paper + cobalt/magenta) and Dark Hour (navy + cyan/pink)",
+      "Heavy Archivo italic uppercase display against quiet Inter text and a 12px JetBrains Mono label system",
+      "Square geometry, 1px hairlines, and 18px cut corners reserved for media, brand mark and play button",
+      "Halftone dots and hairline rules as the only textures; accent coverage at or under 10% of a viewport",
+      "Flat surfaces at rest with a single hover lift; snappy 120–260ms motion and one rise-in entrance",
+      "65ch reading measure inside a 1240px container; 44px minimum primary targets"
+    ],
+    "rules": [
+      {
+        "name": "The Daylight Archive / Dark Hour Rule",
+        "body": "One semantic token set, two palettes: Daylight Archive is the default, Dark Hour replaces it via `data-theme='dark'` or the OS preference. Palettes switch only in `src/styles/tokens.css`, never per component.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ten Percent Rule",
+        "body": "Accent coverage stays at or under roughly 10% of a viewport; the loudest accent belongs to one element at a time, and the rest of the screen is paper, navy, ink and hairlines.",
+        "section": "colors"
+      },
+      {
+        "name": "The Decoration-Only Cyan Rule",
+        "body": "Cobalt is the accent on paper; cyan is the accent on navy and only decoration on paper. Text and controls on paper never use cyan as a text or interactive color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Italic Headline Rule",
+        "body": "Only `.display` is italic and uppercase, ending in a period and broken across two or three lines where it helps. Section titles, article titles and card titles stay roman sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The 65ch Rule",
+        "body": "Ledes and long-form prose stop at `--measure: 65ch`; no reading view stretches line length wider than its measure.",
+        "section": "typography"
+      },
+      {
+        "name": "The 12px Floor Rule",
+        "body": "Nothing renders below 12px (`--text-2xs` and `--text-xs` are both 0.75rem). Display sizes carry a 13–14vw viewport cap on `--text-2xl`, `--text-3xl`, `--display` and `.article-title` so 200% user text still fits.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single-Column Reading Rule",
+        "body": "Reading views (About, articles, blog prose) stay one column at 65ch with no sidebars or split info cards; metadata lives in mono labels, hairline-bounded facts rows or inline badges.",
+        "section": "layout"
+      },
+      {
+        "name": "The Four-Unit Rule",
+        "body": "Every pad, gap and margin draws from the `--sp-*` scale on a 4px base; new spacing values go into `src/styles/tokens.css` first.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Lift Rule",
+        "body": "Surfaces rest flat; hover may lift a card 3px or a button 1px with the single `--shadow`. Under `prefers-reduced-motion: reduce`, the lift and every entrance animation are removed while color, border and opacity feedback stay.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Cut Corner Rule",
+        "body": "Only media frames, the brand mark, the video play button and the lightbox image take a cut corner; panels, cards, buttons and chips stay square.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Two Textures Rule",
+        "body": "Halftone dots and hairline rules are the only textures. No gradient fills, grain, noise, glows or extra pattern fills.",
+        "section": "shapes"
+      },
+      {
+        "name": "The One Loud Element Rule",
+        "body": "One loud element per viewport — a heavy italic headline, cut-corner media or one accent block. Rotation is for decoration only, readable text stays on the grid, and the rise-in entrance (480ms, 0/90/180ms stagger) is the single signature motion move.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep every color, size, spacing, shape and motion value in `src/styles/tokens.css`; nothing downstream hard-codes hex.",
+      "Do run one semantic token set in two modes: Daylight Archive (paper/cobalt) for light and Dark Hour (navy/cyan) for dark, swapping only in tokens.",
+      "Do keep the mono label system (nav, buttons, badges, filters, dates, project facts, captions) at 12px minimum, uppercase, tracked 0.08–0.12em; eyebrows above headings were removed and stay out.",
+      "Do keep reading text at the 65ch measure (`--measure`) and page width at 1240px with the fluid gutter `clamp(20px, 4vw, 48px)`.",
+      "Do set display titles in Archivo italic 800 uppercase with the 14vw cap, and section, article and card headings in roman Archivo 700.",
+      "Do keep the Chaos Budget: one loud element per viewport, accent coverage under roughly 10% of pixels, textures limited to halftone dots and hairline rules, and rotation on decoration only.",
+      "Do reserve cut corners (`--cut: 18px`, brand mark 30%, play button 24%) for media, mark and play; keep every panel and control square.",
+      "Do use the single hover lift (card 3px + `--shadow`, button 1px, media zoom 1.5–2.5%) and remove movement under `prefers-reduced-motion`.",
+      "Do keep 44px tap targets on nav links, theme toggle, filters, buttons and lightbox close, and the 2px accent focus ring with 3px offset.",
+      "Do keep contrast at 4.5:1 body and 3:1 large text/UI; check `/styleguide` after visual changes and run `pnpm build`."
+    ],
+    "donts": [
+      "Don't add generic AI portfolio kit elements: white-card grids with thin gray borders and one blue accent, purple/blue gradients, glow, sparkles or soft rounded pills.",
+      "Don't go neo-brutalist: no hard offset shadows, clashing neon blocks, rotated body text or raw comic energy.",
+      "Don't drift toward corporate consultancy: no stock photography, navy-and-gold trust signals, rounded buttons or testimonial walls.",
+      "Don't add sidebars, split panels or right-hand info cards to reading views; About and articles stay single-column at 65ch.",
+      "Don't use cyan as a text or control color on paper; it is decoration only there.",
+      "Don't add a third texture, gradient fills, noise, grain or extra shadows; `--shadow` appears only on `.card:hover`.",
+      "Don't round the corners of controls or panels; only the 8px browser dots are circles.",
+      "Don't rotate readable text, set display type in roman, set section titles in italic, or render any label below 12px.",
+      "Don't load third-party embeds before a click: video goes facade → `youtube-nocookie`, websites stay screenshots in a browser frame, never live iframes."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "3d1eac423618b3b6b5cbbaff803a33b4a240035b72f7442286491a4cfb5dd7e7"
+  }
+}
