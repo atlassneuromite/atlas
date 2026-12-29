@@ -21,7 +21,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     </p>
   </header>
 
-  <section class="container section" style="padding-top: var(--sp-6)">
+  <section class="container section section-tight">
     {
       posts.length > 0 ? (
         <div class="post-list">
@@ -43,7 +43,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
       )
     }
 
-    <p class="mono muted" style="margin-top: var(--sp-6)">
+    <p class="mono muted rss-note">
       Prefer a reader? Subscribe via <a class="link" href="/rss.xml">RSS</a>.
     </p>
   </section>

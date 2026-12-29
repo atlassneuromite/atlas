@@ -32,7 +32,7 @@ const services = [
 
   <section class="section container">
     <div class="split">
-      <div class="prose" style="padding-block: 0">
+      <div class="prose prose-flush">
         <h2>How I work</h2>
         <p>
           Most projects don't fail because the pixels are wrong. They fail because nobody decided
@@ -59,7 +59,7 @@ const services = [
       <aside class="stack">
         <div class="card">
           <div class="card-body">
-            <p class="eyebrow" style="margin: 0">Focus</p>
+            <p class="eyebrow">Focus</p>
             <h3 class="card-title">Design × front-end</h3>
             <p class="card-summary">
               One person from first sketch to production build — fewer hand-offs, fewer things lost
@@ -69,8 +69,8 @@ const services = [
         </div>
         <div class="card">
           <div class="card-body">
-            <p class="eyebrow" style="margin: 0">Toolbox</p>
-            <ul class="tag-list" style="margin-top: var(--sp-2)">
+            <p class="eyebrow">Toolbox</p>
+            <ul class="tag-list">
               <li class="badge">Astro</li>
               <li class="badge">TypeScript</li>
               <li class="badge">CSS</li>
@@ -88,13 +88,13 @@ const services = [
   <section class="section container">
     <p class="eyebrow">Services</p>
     <h2 class="section-title">What I can point.</h2>
-    <div class="grid" style="margin-top: var(--sp-5)">
+    <div class="grid">
       {
         services.map((service, index) => (
           <div class="card">
             <div class="card-body">
               <span class="badge">0{index + 1}</span>
-              <h3 class="card-title" style="margin-top: var(--sp-2)">{service.title}</h3>
+              <h3 class="card-title">{service.title}</h3>
               <p class="card-summary">{service.body}</p>
             </div>
           </div>
@@ -111,7 +111,7 @@ const services = [
       set up.
     </p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="https://github.com/atlassneuromite" rel="me" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-primary" href="https://github.com/atlassneuromite" rel="me noopener noreferrer" target="_blank">
         Reach me on GitHub ↗
       </a>
       <a class="btn" href="/work">See the work</a>

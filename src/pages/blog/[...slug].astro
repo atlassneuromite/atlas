@@ -22,10 +22,8 @@ const { title, description, date, tags } = post.data;
   <article>
     <header class="article-head container">
       <a class="back mono" href="/blog">← All posts</a>
-      <p class="eyebrow" style="margin-top: var(--sp-4)">Field note</p>
-      <h1 class="section-title" style="font-size: clamp(2.25rem, 5vw, 4rem); margin-top: var(--sp-3)">
-        {title}
-      </h1>
+      <p class="eyebrow">Field note</p>
+      <h1 class="section-title article-title">{title}</h1>
       <p class="lede">{description}</p>
       <div class="article-meta mono">
         <time datetime={date.toISOString()}>{formatDate(date)}</time>
@@ -46,7 +44,7 @@ const { title, description, date, tags } = post.data;
       <div class="prose">
         <Content />
       </div>
-      <p style="margin-bottom: var(--sp-8)">
+      <p class="back-footer">
         <a class="back mono" href="/blog">← Back to all posts</a>
       </p>
     </div>

@@ -43,7 +43,7 @@ const { media } = Astro.props;
                 data-title={item.title}
                 aria-label={`Play video: ${item.title}`}
               >
-                <img src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+                <img src={poster} alt="" width="1600" height="900" loading="lazy" decoding="async" />
                 <span class="play" aria-hidden="true">
                   <span>
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
@@ -159,7 +159,7 @@ const { media } = Astro.props;
   .video-embed {
     position: relative;
     overflow: hidden;
-    background: #000;
+    background: var(--media-bg);
   }
 
   .video-embed :global(iframe) {

@@ -1,36 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectMedia from '../components/ProjectMedia.astro';
+import type { CollectionEntry } from 'astro:content';
+import tokensCss from '../styles/tokens.css?raw';
+
+function readTokens(source: string, block: RegExp): Record<string, string> {
+  const match = source.match(block);
+  const tokens: Record<string, string> = {};
+  if (!match) return {};
+  for (const [, name, value] of match[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+    tokens[name] = value.trim().toUpperCase();
+  }
+  return tokens;
+}
+
+const lightValues = readTokens(tokensCss, /:root\s*\{([^}]*)\}/);
+const darkValues = readTokens(tokensCss, /:root\[data-theme='dark'\]\s*\{([^}]*)\}/);
 
 const lightSwatches = [
-  { name: '--bg', value: '#F4F1EA', note: 'paper' },
-  { name: '--surface', value: '#FFFFFF', note: 'card' },
-  { name: '--surface-2', value: '#F0ECE3', note: 'inset' },
-  { name: '--text', value: '#10131A', note: 'ink' },
-  { name: '--muted', value: '#5C5F6B', note: 'secondary' },
-  { name: '--line', value: '#D8D3C6', note: 'border' },
-  { name: '--accent', value: '#1B3FA0', note: 'cobalt' },
-  { name: '--accent-2', value: '#C2185B', note: 'magenta' },
-];
+  { name: '--bg', note: 'paper' },
+  { name: '--surface', note: 'card' },
+  { name: '--surface-2', note: 'inset' },
+  { name: '--text', note: 'ink' },
+  { name: '--muted', note: 'secondary' },
+  { name: '--line', note: 'border' },
+  { name: '--accent', note: 'cobalt' },
+  { name: '--accent-2', note: 'magenta' },
+].map((swatch) => ({ ...swatch, value: lightValues[swatch.name] ?? '' }));
 
 const darkSwatches = [
-  { name: '--bg', value: '#0A1428', note: 'navy' },
-  { name: '--surface', value: '#101D38', note: 'card' },
-  { name: '--surface-2', value: '#16264A', note: 'inset' },
-  { name: '--text', value: '#F2F4F8', note: 'off-white' },
-  { name: '--muted', value: '#9AA6BF', note: 'secondary' },
-  { name: '--line', value: '#23365C', note: 'border' },
-  { name: '--accent', value: '#22E1FF', note: 'cyan' },
-  { name: '--accent-2', value: '#FF2E88', note: 'pink' },
-];
+  { name: '--bg', note: 'navy' },
+  { name: '--surface', note: 'card' },
+  { name: '--surface-2', note: 'inset' },
+  { name: '--text', note: 'off-white' },
+  { name: '--muted', note: 'secondary' },
+  { name: '--line', note: 'border' },
+  { name: '--accent', note: 'cyan' },
+  { name: '--accent-2', note: 'pink' },
+].map((swatch) => ({ ...swatch, value: darkValues[swatch.name] ?? '' }));
 
 const durations = [
   { token: '--dur-1', value: '120ms', use: 'hover / color' },
   { token: '--dur-2', value: '180ms', use: 'borders / lifts' },
   { token: '--dur-3', value: '260ms', use: 'image zoom / theme' },
+  { token: '--dur-rise', value: '480ms', use: 'rise-in entrance' },
 ];
 
-const sampleMedia = [
+const sampleMedia: CollectionEntry<'projects'>['data']['media'] = [
   {
     type: 'image',
     src: '/media/poster-01.svg',
@@ -49,7 +65,7 @@ const sampleMedia = [
     screenshot: '/media/site-shot-2.svg',
     title: 'Sample website showcase',
   },
-] as any;
+];
 ---
 
 <Base
@@ -69,11 +85,11 @@ const sampleMedia = [
   <section class="section container">
     <p class="eyebrow">01 · Palette</p>
     <h2 class="section-title">Light — Daylight Archive</h2>
-    <div class="swatch-grid" style="margin-top: var(--sp-4)">
+    <div class="swatch-grid">
       {
         lightSwatches.map((swatch) => (
           <div class="swatch">
-            <div class="swatch-chip" style={`background:${swatch.value}`} />
+            <div class="swatch-chip" style={`background: ${swatch.value}`} />
             <div class="swatch-meta">
               <strong>{swatch.name}</strong>
               <span>{swatch.value} · {swatch.note}</span>
@@ -83,12 +99,12 @@ const sampleMedia = [
       }
     </div>
 
-    <h2 class="section-title" style="margin-top: var(--sp-7)">Dark — Dark Hour</h2>
-    <div class="swatch-grid" style="margin-top: var(--sp-4)">
+    <h2 class="section-title swatch-heading">Dark — Dark Hour</h2>
+    <div class="swatch-grid">
       {
         darkSwatches.map((swatch) => (
           <div class="swatch">
-            <div class="swatch-chip" style={`background:${swatch.value}`} />
+            <div class="swatch-chip" style={`background: ${swatch.value}`} />
             <div class="swatch-meta">
               <strong>{swatch.name}</strong>
               <span>{swatch.value} · {swatch.note}</span>
@@ -98,7 +114,7 @@ const sampleMedia = [
       }
     </div>
 
-    <p class="mono muted" style="margin-top: var(--sp-5)">
+    <p class="mono muted sg-note">
       Contrast target: body ≥ 4.5:1 · large text / UI ≥ 3:1. Cobalt is the accent on paper; cyan is
       the accent on navy and only decoration on paper.
     </p>
@@ -108,17 +124,17 @@ const sampleMedia = [
     <p class="eyebrow">02 · Typography</p>
     <h2 class="section-title">Archivo · Inter · JetBrains Mono</h2>
 
-    <div class="stack" style="margin-top: var(--sp-5)">
-      <p class="display" style="font-size: clamp(2.75rem, 6vw, 5rem)">Pointing the right direction.</p>
+    <div class="stack sg-stack">
+      <p class="display sg-display">Pointing the right direction.</p>
       <p class="eyebrow">Eyebrow · mono label</p>
-      <h2 style="font-size: var(--text-2xl)">Section heading in Archivo 700</h2>
-      <h3 style="font-size: var(--text-xl)">Subheading in Archivo 700</h3>
+      <h2 class="sg-h2">Section heading in Archivo 700</h2>
+      <h3 class="sg-h3">Subheading in Archivo 700</h3>
       <p class="lede">
         Lede paragraph in Inter — used once per page to set up the section. Muted, comfortable
         measure, no more than a couple of lines.
       </p>
       <p>
-        Body copy in Inter at 1.0625rem with 1.6 line height. Long-form text stays under 68
+        Body copy in Inter at 1.0625rem with 1.6 line height. Long-form text stays around 68
         characters per line. Links look like <a class="link" href="/blog">this</a>.
       </p>
       <p class="mono">Mono label · JetBrains Mono · 12px · tracked 0.12em · uppercase</p>
@@ -128,7 +144,7 @@ const sampleMedia = [
   <section class="section container">
     <p class="eyebrow">03 · Controls</p>
     <h2 class="section-title">Buttons, badges, filters</h2>
-    <div class="btn-row" style="margin-top: var(--sp-5)">
+    <div class="btn-row">
       <button class="btn btn-primary" type="button">Primary action</button>
       <button class="btn" type="button">Secondary action</button>
       <button class="btn" type="button">↗ Link action</button>
@@ -140,7 +156,7 @@ const sampleMedia = [
       <span class="badge">#design</span>
       <span class="badge">#meta</span>
     </div>
-    <div class="filters" style="margin-top: var(--sp-5)">
+    <div class="filters sg-stack">
       <button class="filter" type="button" aria-pressed="true">All (4)</button>
       <button class="filter" type="button" aria-pressed="false">Images (2)</button>
       <button class="filter" type="button" aria-pressed="false">Video (1)</button>
@@ -155,7 +171,7 @@ const sampleMedia = [
       Images open in a lightbox, video swaps to a YouTube facade on click, websites sit in a
       browser frame with a link out.
     </p>
-    <div style="max-width: 940px">
+    <div class="sg-media">
       <ProjectMedia media={sampleMedia} />
     </div>
   </section>
@@ -163,7 +179,7 @@ const sampleMedia = [
   <section class="section container">
     <p class="eyebrow">05 · Motion</p>
     <h2 class="section-title">Snappy, not floaty.</h2>
-    <div class="project-facts">
+    <dl class="project-facts">
       {
         durations.map((item) => (
           <div>
@@ -172,14 +188,14 @@ const sampleMedia = [
           </div>
         ))
       }
-    </div>
-    <p class="mono muted">All motion is disabled under prefers-reduced-motion.</p>
+    </dl>
+    <p class="mono muted">Reduced motion removes movement; colour feedback stays.</p>
   </section>
 
   <section class="section container">
     <p class="eyebrow">06 · Chaos budget</p>
     <h2 class="section-title">The rules behind the look.</h2>
-    <div class="prose" style="padding-block: 0">
+    <div class="prose prose-flush">
       <ul>
         <li>One loud element per viewport — a diagonal panel, a big italic headline, or one accent block.</li>
         <li>Two textures site-wide: halftone dots and hairline rules.</li>
@@ -190,3 +206,37 @@ const sampleMedia = [
     </div>
   </section>
 </Base>
+
+<style>
+  .swatch-grid {
+    margin-top: var(--sp-4);
+  }
+
+  .swatch-heading {
+    margin-top: var(--sp-7);
+  }
+
+  .sg-note {
+    margin-top: var(--sp-5);
+  }
+
+  .sg-stack {
+    margin-top: var(--sp-5);
+  }
+
+  .sg-display {
+    font-size: clamp(2.75rem, 6vw, 5rem);
+  }
+
+  .sg-h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .sg-h3 {
+    font-size: var(--text-xl);
+  }
+
+  .sg-media {
+    max-width: 940px;
+  }
+</style>

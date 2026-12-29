@@ -47,8 +47,9 @@
   .lightbox {
     position: fixed;
     inset: 0;
-    width: 100vw;
+    width: 100%;
     height: 100vh;
+    height: 100dvh;
     max-width: none;
     max-height: none;
     margin: 0;
@@ -56,6 +57,8 @@
     background: transparent;
     border: 0;
     color: var(--text);
+    overflow: auto;
+    overscroll-behavior: contain;
     place-items: center;
   }
 
@@ -64,7 +67,7 @@
   }
 
   .lightbox::backdrop {
-    background: rgb(4 8 18 / 0.82);
+    background: var(--backdrop);
     backdrop-filter: blur(6px);
   }
 
@@ -79,21 +82,25 @@
   .lightbox-img {
     max-height: 76vh;
     width: auto;
-    border: 1px solid var(--line-strong, #34507f);
+    border: 1px solid var(--line-strong);
     background: var(--surface);
     clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
   }
 
   .lightbox-caption {
-    color: var(--muted);
+    color: var(--on-backdrop);
+    text-align: center;
   }
 
   .lightbox-close {
     position: absolute;
     top: var(--sp-4);
     right: var(--sp-4);
-    padding: 0.6rem 0.8rem;
-    border: 1px solid var(--line-strong, #34507f);
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: 0 0.9rem;
+    border: 1px solid var(--line-strong);
     background: var(--bg);
     color: var(--text);
     cursor: pointer;

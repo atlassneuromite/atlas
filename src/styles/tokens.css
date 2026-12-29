@@ -21,18 +21,29 @@
   --on-accent: #ffffff;
   --halftone: rgb(16 19 26 / 0.1);
   --shadow: 0 1px 0 rgb(16 19 26 / 0.06), 0 18px 40px -28px rgb(16 19 26 / 0.45);
+  --theme-color: #f4f1ea;
+
+  /* shared surfaces + overlays (same in both themes) */
+  --media-bg: #000000;
+  --backdrop: rgb(4 8 18 / 0.82);
+  --on-backdrop: #f2f4f8;
+  --code-bg: #0b1020;
+  --code-text: #e6eaf2;
+  --code-line: #1d2a4a;
 
   /* type */
   --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 
+  --text-2xs: 0.6875rem;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1.0625rem;
   --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
   --text-xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
   --text-2xl: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  --text-3xl: clamp(3rem, 8vw, 6.5rem);
   --display: clamp(3.25rem, 9vw, 8.5rem);
 
   /* space + layout */
@@ -46,16 +57,18 @@
   --sp-8: 4.5rem;
   --sp-9: 7rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  --measure: 68ch;
+  --measure: 54ch;
   --max: 1240px;
+  --tap: 44px;
 
   /* shape + motion */
   --cut: 18px;
   --dur-1: 120ms;
   --dur-2: 180ms;
   --dur-3: 260ms;
+  --dur-rise: 480ms;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-snap: cubic-bezier(0.2, 1.2, 0.3, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* palette — dark */
@@ -75,6 +88,7 @@
   --on-accent: #06101f;
   --halftone: rgb(242 244 248 / 0.12);
   --shadow: 0 1px 0 rgb(0 0 0 / 0.35), 0 24px 56px -28px rgb(0 0 0 / 0.85);
+  --theme-color: #0a1428;
 }
 
 /* follow the OS when the visitor has not chosen explicitly */
@@ -95,5 +109,6 @@
     --on-accent: #06101f;
     --halftone: rgb(242 244 248 / 0.12);
     --shadow: 0 1px 0 rgb(0 0 0 / 0.35), 0 24px 56px -28px rgb(0 0 0 / 0.85);
+    --theme-color: #0a1428;
   }
 }

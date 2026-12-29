@@ -28,13 +28,13 @@ const labels: Record<string, string> = {
   <article>
     <header class="page-head container">
       <a class="back mono" href="/work">← All work</a>
-      <p class="eyebrow" style="margin-top: var(--sp-4)">{labels[mediaType]} · {year}</p>
+      <p class="eyebrow">{labels[mediaType]} · {year}</p>
       <h1 class="display page-title">{title}</h1>
       <p class="lede">{summary}</p>
     </header>
 
     <div class="container">
-      <div class="media-frame ratio-16x10 cover-frame" style="margin-top: var(--sp-6)">
+      <div class="media-frame ratio-16x10 cover-frame project-cover">
         <img src={cover} alt={`${title} — cover`} width="1600" height="1000" fetchpriority="high" />
       </div>
 
@@ -53,14 +53,14 @@ const labels: Record<string, string> = {
         </div>
       </dl>
 
-      <div class="prose" style="padding-block: 0">
+      <div class="prose prose-flush">
         <Content />
       </div>
 
       <ProjectMedia media={project.data.media} />
     </div>
 
-    <div class="container" style="margin-bottom: var(--sp-8)">
+    <div class="container back-footer">
       <a class="back mono" href="/work">← Back to all work</a>
     </div>
   </article>

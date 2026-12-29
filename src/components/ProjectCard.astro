@@ -3,10 +3,12 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   project: CollectionEntry<'projects'>;
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { project } = Astro.props;
+const { project, headingLevel = 'h3' } = Astro.props;
 const { title, summary, year, role, cover, mediaType } = project.data;
+const Heading = headingLevel;
 
 const labels: Record<string, string> = {
   image: 'Image',
@@ -21,7 +23,7 @@ const labels: Record<string, string> = {
     <span class="badge">{labels[mediaType]}</span>
   </div>
   <div class="card-body">
-    <h3 class="card-title">{title}</h3>
+    <Heading class="card-title">{title}</Heading>
     <p class="card-summary">{summary}</p>
     <div class="card-meta mono">
       <span>{year}</span>

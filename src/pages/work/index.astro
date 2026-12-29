@@ -33,7 +33,7 @@ const filters = [
     </p>
   </header>
 
-  <section class="container section" style="padding-top: var(--sp-6)">
+  <section class="container section section-tight">
     <div class="filters" role="group" aria-label="Filter projects by media type">
       {
         filters.map((filter) => (
@@ -53,13 +53,14 @@ const filters = [
       {
         projects.map((project) => (
           <div data-media-type={project.data.mediaType}>
-            <ProjectCard project={project} />
+            <ProjectCard project={project} headingLevel="h2" />
           </div>
         ))
       }
     </div>
 
     <p class="empty" data-empty hidden>Nothing in this medium yet — try another filter.</p>
+    <p class="sr-only" role="status" data-filter-status></p>
   </section>
 </Base>
 
@@ -87,6 +88,16 @@ const filters = [
 
       const empty = document.querySelector<HTMLElement>('[data-empty]');
       if (empty) empty.hidden = visible > 0;
+
+      const status = document.querySelector<HTMLElement>('[data-filter-status]');
+      if (status) {
+        const projectWord = visible === 1 ? 'project' : 'projects';
+        const labels: Record<string, string> = { image: 'Images', video: 'Video', site: 'Websites' };
+        status.textContent =
+          type === 'all'
+            ? `Showing all ${visible} ${projectWord}.`
+            : `Showing ${visible} ${projectWord} in ${labels[type] ?? type}.`;
+      }
     });
   }
 </script>

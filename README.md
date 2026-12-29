@@ -82,7 +82,7 @@ Write the case study in Markdown.
 |---|---|---|
 | **Project artwork** | `public/media/*.svg` | The SVGs are original placeholders. Replace with real work — or drop real images in `public/media/` and update paths. Resize to ~1600–2000px wide, compress (WebP/AVIF/JPG, ideally < 400 KB). |
 | **YouTube video** | `fault-line.md` → `youtubeId` | `M7lc1UVf-VE` is a demo id. Swap in your own. Keep the video unlisted/public on YouTube; the page only loads a poster until clicked. |
-| **Social share image** | `public/og.svg` + `src/layouts/Base.astro` | Most social platforms don't render SVG previews. Export a 1200×630 **PNG/JPG** to `public/og.png`, then change `ogImage` in `Base.astro` to `/og.png`. |
+| **Social share image** | `public/og.png` (source: `public/og.svg`) | A 1200×630 PNG is already exported from `og.svg` and wired into `Base.astro`. Replace it with your own share card if you like — keep it 1200×630 and re-export from the SVG source. |
 | **Email** | `src/pages/about.astro` | The contact section currently points to GitHub. Add your email when ready. |
 | **Social links** | `src/components/Footer.astro` | GitHub is linked; add whatever else you use. |
 | **Sample copy** | projects + blog posts + about page | Written as believable examples. Rewrite in your own voice. |
@@ -169,7 +169,7 @@ src/
   lib/utils.ts       Date formatting, reading time
 public/
   media/             Artwork + placeholder SVGs
-  favicon.svg, og.svg
+  favicon.svg, og.png (source: og.svg)
 astro.config.mjs     Site URL, sitemap, syntax theme
 ```
 
