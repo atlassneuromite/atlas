@@ -1,0 +1,9 @@
+{
+  "ignoreRules": [
+    "tracked-caps-label",
+    "template-punctuation",
+    "decorative-numbering",
+    "status-dot",
+    "hover-scale"
+  ]
+}

@@ -16,17 +16,16 @@ const recent = posts.slice(0, 3);
 <Base title="Atlas — Henry de Castro · Design & code with direction">
   <section class="hero">
     <div class="container">
-      <p class="eyebrow rise">Atlas · Portfolio + field notes</p>
-      <h1 class="display hero-title rise-2">
+      <h1 class="display hero-title rise">
         Pointing<br />
         the right<br />
         direction.
       </h1>
-      <p class="lede rise-3">
+      <p class="lede rise-2">
         I'm Henry de Castro — I design interfaces and build the front-end that ships them. This is
         where the work lives, and where I write down what I learn along the way.
       </p>
-      <div class="btn-row rise-3">
+      <div class="btn-row rise-2">
         <a class="btn btn-primary" href="/work">See the work</a>
         <a class="btn" href="/blog">Read the blog</a>
       </div>
@@ -41,10 +40,7 @@ const recent = posts.slice(0, 3);
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <div>
-          <p class="eyebrow">Selected work</p>
-          <h2 class="section-title">Things pointed somewhere.</h2>
-        </div>
+        <h2 class="section-title">Things pointed somewhere.</h2>
         <a class="link-arrow" href="/work">All work →</a>
       </div>
       <div class="grid">
@@ -56,10 +52,7 @@ const recent = posts.slice(0, 3);
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <div>
-          <p class="eyebrow">Recent writing</p>
-          <h2 class="section-title">Field notes.</h2>
-        </div>
+        <h2 class="section-title">Field notes.</h2>
         <a class="link-arrow" href="/blog">All posts →</a>
       </div>
 
@@ -78,7 +71,7 @@ const recent = posts.slice(0, 3);
             ))}
           </div>
         ) : (
-          <p class="empty">No posts published yet — the first one is on its way.</p>
+          <p class="empty">No posts published yet. The first one is on its way.</p>
         )
       }
     </div>

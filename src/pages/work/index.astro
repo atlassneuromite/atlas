@@ -25,7 +25,6 @@ const filters = [
   description="Case studies from Henry de Castro — poster series, motion work, and website showcases."
 >
   <header class="page-head container">
-    <p class="eyebrow">Work</p>
     <h1 class="display page-title">Selected<br />work.</h1>
     <p class="lede">
       Images, video, and websites. Every piece is a case study — the problem, the direction I
@@ -59,7 +58,7 @@ const filters = [
       }
     </div>
 
-    <p class="empty" data-empty hidden>Nothing in this medium yet — try another filter.</p>
+    <p class="empty" data-empty hidden>Nothing in this medium yet. Try another filter.</p>
     <p class="sr-only" role="status" data-filter-status></p>
   </section>
 </Base>
@@ -68,20 +67,21 @@ const filters = [
   if (!(window as any).__atlasFiltersBound) {
     (window as any).__atlasFiltersBound = true;
 
-    document.addEventListener('click', (event) => {
-      const target = event.target as Element | null;
-      const button = target?.closest<HTMLButtonElement>('[data-filter]');
-      if (!button) return;
+    const labels: Record<string, string> = { image: 'Images', video: 'Video', site: 'Websites' };
 
-      const type = button.dataset.filter ?? 'all';
+    const applyFilter = (type: string) => {
+      const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+      const activeButton = buttons.find((b) => b.dataset.filter === type) ?? buttons[0];
+      if (!activeButton) return;
+      const active = activeButton.dataset.filter ?? 'all';
 
-      document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b === button));
+      buttons.forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === activeButton));
       });
 
       let visible = 0;
       document.querySelectorAll<HTMLElement>('[data-media-type]').forEach((el) => {
-        const show = type === 'all' || el.dataset.mediaType === type;
+        const show = active === 'all' || el.dataset.mediaType === active;
         el.hidden = !show;
         if (show) visible += 1;
       });
@@ -92,12 +92,36 @@ const filters = [
       const status = document.querySelector<HTMLElement>('[data-filter-status]');
       if (status) {
         const projectWord = visible === 1 ? 'project' : 'projects';
-        const labels: Record<string, string> = { image: 'Images', video: 'Video', site: 'Websites' };
         status.textContent =
-          type === 'all'
+          active === 'all'
             ? `Showing all ${visible} ${projectWord}.`
-            : `Showing ${visible} ${projectWord} in ${labels[type] ?? type}.`;
+            : `Showing ${visible} ${projectWord} in ${labels[active] ?? active}.`;
       }
+    };
+
+    const syncUrl = (type: string) => {
+      const url = new URL(window.location.href);
+      if (type === 'all') url.searchParams.delete('medium');
+      else url.searchParams.set('medium', type);
+      window.history.replaceState(null, '', url);
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element | null;
+      const button = target?.closest<HTMLButtonElement>('[data-filter]');
+      if (!button) return;
+
+      const type = button.dataset.filter ?? 'all';
+      applyFilter(type);
+      syncUrl(type);
     });
+
+    const requested = new URLSearchParams(window.location.search).get('medium');
+    if (requested && requested !== 'all') {
+      const valid = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')].some(
+        (b) => b.dataset.filter === requested
+      );
+      if (valid) applyFilter(requested);
+    }
   }
 </script>

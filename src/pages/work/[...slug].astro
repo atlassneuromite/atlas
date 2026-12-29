@@ -15,20 +15,13 @@ interface Props {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, year, role, stack, mediaType, cover } = project.data;
-
-const labels: Record<string, string> = {
-  image: 'Image',
-  video: 'Video',
-  site: 'Site',
-};
+const { title, summary, year, role, stack, cover } = project.data;
 ---
 
 <Base title={`${title} — Work — Atlas`} description={summary}>
   <article>
     <header class="page-head container">
       <a class="back mono" href="/work">← All work</a>
-      <p class="eyebrow">{labels[mediaType]} · {year}</p>
       <h1 class="display page-title">{title}</h1>
       <p class="lede">{summary}</p>
     </header>

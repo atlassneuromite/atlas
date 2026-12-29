@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "targets": [
+    "src"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "src/components/Footer.astro",
+      "file": "src/components/Footer.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/work",
+      "line": 9,
+      "file": "src/components/Footer.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/blog",
+      "line": 10,
+      "file": "src/components/Footer.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/about",
+      "line": 11,
+      "file": "src/components/Footer.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/rss.xml",
+      "line": 12,
+      "file": "src/components/Footer.astro"
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/atlassneuromite",
+      "line": 13,
+      "file": "src/components/Footer.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/Lightbox.astro",
+      "file": "src/components/Lightbox.astro",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "lightbox",
+      "line": 5,
+      "file": "src/components/Lightbox.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/Nav.astro",
+      "file": "src/components/Nav.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 13,
+      "file": "src/components/Nav.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ProjectCard.astro",
+      "file": "src/components/ProjectCard.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/components/ProjectMedia.astro",
+      "file": "src/components/ProjectMedia.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/content.config.ts",
+      "file": "src/content.config.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/layouts/Base.astro",
+      "file": "src/layouts/Base.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/favicon.svg",
+      "line": 37,
+      "file": "src/layouts/Base.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/rss.xml",
+      "line": 38,
+      "file": "src/layouts/Base.astro"
+    },
+    {
+      "kind": "link",
+      "value": "#main",
+      "line": 76,
+      "file": "src/layouts/Base.astro"
+    },
+    {
+      "kind": "id",
+      "value": "main",
+      "line": 78,
+      "file": "src/layouts/Base.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/utils.ts",
+      "file": "src/lib/utils.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/404.astro",
+      "file": "src/pages/404.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 17,
+      "file": "src/pages/404.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/work",
+      "line": 18,
+      "file": "src/pages/404.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/blog",
+      "line": 19,
+      "file": "src/pages/404.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/about.astro",
+      "file": "src/pages/about.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://github.com/atlassneuromite",
+      "line": 114,
+      "file": "src/pages/about.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/work",
+      "line": 117,
+      "file": "src/pages/about.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/blog/[...slug].astro",
+      "file": "src/pages/blog/[...slug].astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/blog",
+      "line": 24,
+      "file": "src/pages/blog/[...slug].astro"
+    },
+    {
+      "kind": "link",
+      "value": "/blog",
+      "line": 48,
+      "file": "src/pages/blog/[...slug].astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/blog/index.astro",
+      "file": "src/pages/blog/index.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/rss.xml",
+      "line": 47,
+      "file": "src/pages/blog/index.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/index.astro",
+      "file": "src/pages/index.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/work",
+      "line": 30,
+      "file": "src/pages/index.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/blog",
+      "line": 31,
+      "file": "src/pages/index.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/work",
+      "line": 48,
+      "file": "src/pages/index.astro"
+    },
+    {
+      "kind": "link",
+      "value": "/blog",
+      "line": 63,
+      "file": "src/pages/index.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/rss.xml.ts",
+      "file": "src/pages/rss.xml.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/styleguide.astro",
+      "file": "src/pages/styleguide.astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/blog",
+      "line": 138,
+      "file": "src/pages/styleguide.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/work/[...slug].astro",
+      "file": "src/pages/work/[...slug].astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/work",
+      "line": 30,
+      "file": "src/pages/work/[...slug].astro"
+    },
+    {
+      "kind": "link",
+      "value": "/work",
+      "line": 64,
+      "file": "src/pages/work/[...slug].astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/work/index.astro",
+      "file": "src/pages/work/index.astro",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "project-grid",
+      "line": 52,
+      "file": "src/pages/work/index.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/styles/global.css",
+      "file": "src/styles/global.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/styles/tokens.css",
+      "file": "src/styles/tokens.css",
+      "line": 1
+    }
+  ]
+}

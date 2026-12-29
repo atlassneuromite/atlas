@@ -13,7 +13,6 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   description="Field notes on design, front-end code, and pointing the right direction."
 >
   <header class="page-head container">
-    <p class="eyebrow">Blog</p>
     <h1 class="display page-title">Field<br />notes.</h1>
     <p class="lede">
       Short pieces on design, code, and the decisions in between. Written in Markdown, published
@@ -39,7 +38,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
           ))}
         </div>
       ) : (
-        <p class="empty">No posts yet — the first one is on its way.</p>
+        <p class="empty">No posts yet. The first one is on its way.</p>
       )
     }
 

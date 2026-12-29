@@ -104,19 +104,6 @@ p {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
 }
 
-.split {
-  display: grid;
-  gap: var(--sp-6);
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 900px) {
-  .split {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: start;
-  }
-}
-
 /* ---------- type helpers ---------- */
 
 .display {
@@ -135,28 +122,10 @@ p {
   margin-bottom: var(--sp-2);
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.eyebrow::before {
-  content: '';
-  width: 1.6em;
-  height: 1px;
-  background: var(--accent);
-}
-
 .lede {
   font-size: var(--text-lg);
   color: var(--muted);
-  max-width: 52ch;
+  max-width: var(--measure);
 }
 
 .mono {
@@ -296,6 +265,7 @@ p {
 
 .brand {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 0.6rem;
   min-height: var(--tap);
@@ -326,7 +296,11 @@ p {
 
 .nav-links {
   display: flex;
-  gap: var(--sp-2);
+  flex: 1 1 0;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 var(--sp-2);
 }
 
 .nav-link {
@@ -337,6 +311,7 @@ p {
   padding: 0.5rem 0.6rem;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
+  line-height: 1;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -363,6 +338,7 @@ p {
 
 .theme-toggle {
   display: grid;
+  flex: none;
   place-items: center;
   width: var(--tap);
   height: var(--tap);
@@ -411,6 +387,12 @@ p {
 
   .nav-inner {
     gap: var(--sp-3);
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-inner {
+    gap: var(--sp-2);
   }
 }
 
@@ -464,12 +446,15 @@ p {
 .card {
   display: flex;
   flex-direction: column;
-  height: 100%;
   background: var(--surface);
   border: 1px solid var(--line);
   color: inherit;
   transition: border-color var(--dur-2) var(--ease), transform var(--dur-2) var(--ease),
     box-shadow var(--dur-2) var(--ease);
+}
+
+.grid .card {
+  height: 100%;
 }
 
 .card:hover {
@@ -508,14 +493,6 @@ p {
   flex-direction: column;
   gap: var(--sp-2);
   padding: var(--sp-4);
-}
-
-.card-body .eyebrow {
-  margin: 0;
-}
-
-.card-body .tag-list {
-  margin-top: var(--sp-2);
 }
 
 .card-body .badge + .card-title {
@@ -925,6 +902,7 @@ p {
 
 .post-item {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-2);
   padding: var(--sp-5) 0;
   border-bottom: 1px solid var(--line);
@@ -944,7 +922,6 @@ p {
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .post-title {
@@ -972,7 +949,7 @@ p {
 
 .page-title {
   font-size: var(--text-3xl);
-  margin-top: var(--sp-4);
+  margin-top: 0;
   margin-bottom: var(--sp-4);
 }
 
@@ -980,12 +957,12 @@ p {
   margin-bottom: 0;
 }
 
-.page-head .back + .eyebrow {
+.page-head .back + .page-title {
   margin-top: var(--sp-4);
 }
 
 .article-title {
-  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-size: min(clamp(2.25rem, 5vw, 4rem), 14vw);
   margin-top: var(--sp-3);
 }
 
