@@ -29,7 +29,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       }
     </nav>
 
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark mode">
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <circle cx="12" cy="12" r="4.2"></circle>
         <path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"></path>
@@ -56,8 +56,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   };
 
   const syncButton = () => {
+    const isDark = current() === 'dark';
     document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((b) => {
-      b.setAttribute('aria-pressed', String(current() === 'dark'));
+      b.setAttribute('aria-pressed', String(isDark));
+      b.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     });
   };
 

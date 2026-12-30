@@ -1,0 +1,19 @@
+---
+interface Props {
+  section?: string;
+}
+
+const { section = '' } = Astro.props;
+
+---
+
+<section class="container section section-tight under-construction">
+  <svg class="under-construction-vector" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <path d="M0 0 L102 0 L120 18 L120 120 L0 120 Z" />
+  </svg>
+  <h1 class="display">UNDER<br />CONSTRUCTION</h1>
+  <p class="lede">
+    {section ? `${section} is still being assembled — ` : ''}head over to{' '}
+    <a href="/blog" class="under-construction-link">the blog</a> for what's published now.
+  </p>
+</section>
