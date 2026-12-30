@@ -30,6 +30,7 @@ const ogImage = new URL('/og.png', Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; connect-src 'self';" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -52,10 +53,9 @@ const ogImage = new URL('/og.png', Astro.site);
 
     <script is:inline>
       (function () {
-        var root = document.documentElement;
+        var meta = document.querySelector('meta[name="color-scheme"]');
         try {
-          var t = localStorage.getItem('atlas-theme');
-          if (t === 'light' || t === 'dark') root.dataset.theme = t;
+          meta.content = localStorage.getItem('atlas-theme') ?? 'light dark';
         } catch (e) {}
 
         function syncThemeColor() {
@@ -127,26 +127,14 @@ const ogImage = new URL('/og.png', Astro.site);
         }, 250);
 
         // Wait for all resources (images, stylesheets, etc.) to finish loading
-        if (document.readyState === 'complete') {
-          loadReady = true;
-          tryRemove();
-        } else {
-          window.addEventListener('load', function () {
-            loadReady = true;
-            tryRemove();
-          });
-        }
+        var loadPromise = document.readyState === 'complete'
+          ? Promise.resolve()
+          : new Promise(function (resolve) { window.addEventListener('load', resolve); });
 
         // Wait for web fonts (Archivo, Space Grotesk, JetBrains Mono)
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(function () {
-            fontReady = true;
-            tryRemove();
-          });
-        } else {
-          fontReady = true;
-          tryRemove();
-        }
+        var fontPromise = document.fonts && document.fonts.ready
+          ? document.fonts.ready
+          : Promise.resolve();
 
         // Safety net: never block longer than 3 seconds
         safetyTimer = setTimeout(function () {
@@ -154,6 +142,19 @@ const ogImage = new URL('/og.png', Astro.site);
           fontReady = true;
           tryRemove();
         }, 3000);
+
+        Promise.race([
+          Promise.all([loadPromise, fontPromise]).then(function () {
+            loadReady = true;
+            fontReady = true;
+            tryRemove();
+          }),
+          new Promise(function (resolve) { setTimeout(resolve, 3000); })
+        ]).then(function () {
+          loadReady = true;
+          fontReady = true;
+          tryRemove();
+        });
       })();
     </script>
   </body>

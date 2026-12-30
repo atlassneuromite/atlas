@@ -5,7 +5,7 @@
    ========================================================================== */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
   /* palette — light */
   --bg: #f4f1ea;
@@ -73,8 +73,7 @@
 
 /* palette — dark */
 :root[data-theme='dark'] {
-  color-scheme: dark;
-
+  /* palette — dark */
   --bg: #0a1428;
   --bg-elev: #0e1b33;
   --surface: #101d38;
@@ -96,4 +95,12 @@
   :root:not([data-theme]) {
     color-scheme: dark;
   }
+}
+
+/* Map <meta name="color-scheme"> back to :root so CSS cascade follows it */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
 }
