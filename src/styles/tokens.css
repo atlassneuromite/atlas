@@ -95,20 +95,5 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-
-    --bg: #0a1428;
-    --bg-elev: #0e1b33;
-    --surface: #101d38;
-    --surface-2: #16264a;
-    --text: #f2f4f8;
-    --muted: #9aa6bf;
-    --line: #23365c;
-    --line-strong: #34507f;
-    --accent: #22e1ff;
-    --accent-2: #ff2e88;
-    --on-accent: #06101f;
-    --halftone: rgb(242 244 248 / 0.12);
-    --shadow: 0 1px 0 rgb(0 0 0 / 0.35), 0 24px 56px -28px rgb(0 0 0 / 0.85);
-    --theme-color: #0a1428;
   }
 }

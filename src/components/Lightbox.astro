@@ -13,8 +13,8 @@
 <script>
   const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
 
-  if (dialog && !(window as any).__atlasLightboxBound) {
-    (window as any).__atlasLightboxBound = true;
+  if (dialog && !window.__atlasLightboxBound) {
+    window.__atlasLightboxBound = true;
 
     const img = dialog.querySelector<HTMLImageElement>('.lightbox-img')!;
     const caption = dialog.querySelector<HTMLElement>('.lightbox-caption')!;

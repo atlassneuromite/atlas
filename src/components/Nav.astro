@@ -77,8 +77,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   };
 
   // guard against double-binding if the script is ever re-evaluated
-  if (!(window as any).__atlasThemeBound) {
-    (window as any).__atlasThemeBound = true;
+  if (!window.__atlasThemeBound) {
+    window.__atlasThemeBound = true;
     document.addEventListener('click', (event) => {
       const target = event.target as Element | null;
       if (!target?.closest('[data-theme-toggle]')) return;
