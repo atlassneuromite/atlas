@@ -53,9 +53,12 @@ const ogImage = new URL('/og.png', Astro.site);
 
     <script is:inline>
       (function () {
+        var root = document.documentElement;
         var meta = document.querySelector('meta[name="color-scheme"]');
         try {
-          meta.content = localStorage.getItem('atlas-theme') ?? 'light dark';
+          var t = localStorage.getItem('atlas-theme');
+          meta.content = t ?? 'light dark';
+          root.dataset.theme = t ?? '';
         } catch (e) {}
 
         function syncThemeColor() {

@@ -87,12 +87,14 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     if (target !== system) {
       // Store the override
       meta.content = target;
+      root.dataset.theme = target;
       try {
         localStorage.setItem(KEY, target);
       } catch {}
     } else {
       // User is undoing their adjustment — remove stored value, use system default
       meta.content = 'light dark';
+      root.dataset.theme = '';
       try {
         localStorage.removeItem(KEY);
       } catch {}
