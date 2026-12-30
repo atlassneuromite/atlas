@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
   );
 
   return rss({
-    title: 'Atlas — Blog',
+    title: 'Atlass — Blog',
     description: 'Field notes on design, front-end code, and pointing the right direction.',
     site: context.site ?? 'https://atlassneuromite.pages.dev',
     items: posts.map((post) => ({

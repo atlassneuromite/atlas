@@ -17,7 +17,7 @@ interface Props {
 
 const {
   title,
-  description = 'Atlas — the portfolio and field notes of Henry de Castro. Interface design, front-end engineering, and pointing things in the right direction.',
+  description = 'Atlass — the portfolio and field notes of Henry de Castro. Interface design, front-end engineering, and pointing things in the right direction.',
   noindex = false,
 } = Astro.props;
 
@@ -35,11 +35,11 @@ const ogImage = new URL('/og.png', Astro.site);
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title="Atlas — Blog" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Atlass — Blog" href="/rss.xml" />
     <meta name="theme-color" content="" />
     <meta name="generator" content={Astro.generator} />
 
-    <meta property="og:site_name" content="Atlas" />
+    <meta property="og:site_name" content="Atlass" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

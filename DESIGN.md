@@ -1,5 +1,5 @@
 ---
-name: Atlas
+name: Atlass
 description: "Portfolio and field notes of Henry de Castro: loud but not too loud, chill in the chaos."
 colors:
   paper: "#f4f1ea"
