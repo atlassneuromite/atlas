@@ -96,11 +96,3 @@
     color-scheme: dark;
   }
 }
-
-/* Map <meta name="color-scheme"> back to :root so CSS cascade follows it */
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
-  color-scheme: dark;
-}
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
-  color-scheme: light;
-}

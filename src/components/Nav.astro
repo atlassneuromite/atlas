@@ -45,16 +45,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   const root = document.documentElement;
   const KEY = 'atlas-theme';
 
-  const colorSchemeMeta = () => document.querySelector('meta[name="color-scheme"]') as HTMLMetaElement | null;
-
-  const systemTheme = () => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-
-  const current = () => {
-    const meta = colorSchemeMeta();
-    const content = meta?.content ?? 'light dark';
-    if (content === 'light dark') return systemTheme();
-    return content === 'dark' ? 'dark' : 'light';
-  };
+  const current = () =>
+    root.dataset.theme === 'dark' ? 'dark' : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
   const syncMeta = () => {
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -77,29 +69,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   };
 
   const applyToggle = () => {
-    const currentTheme = current();
-    const system = systemTheme();
-    const target = currentTheme === 'dark' ? 'light' : 'dark';
-
-    const meta = colorSchemeMeta();
-    if (!meta) return;
-
-    if (target !== system) {
-      // Store the override
-      meta.content = target;
-      root.dataset.theme = target;
-      try {
-        localStorage.setItem(KEY, target);
-      } catch {}
-    } else {
-      // User is undoing their adjustment — remove stored value, use system default
-      meta.content = 'light dark';
-      root.dataset.theme = '';
-      try {
-        localStorage.removeItem(KEY);
-      } catch {}
-    }
-
+    const isDark = current() === 'dark';
+    const target = isDark ? '' : 'dark';
+    root.dataset.theme = target;
+    try {
+      if (target) localStorage.setItem(KEY, target);
+      else localStorage.removeItem(KEY);
+    } catch {}
     sync();
   };
 
@@ -112,7 +88,6 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       applyToggle();
     });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
-    window.addEventListener('storage', sync);
   }
 
   sync();
