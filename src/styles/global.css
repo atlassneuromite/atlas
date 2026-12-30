@@ -29,6 +29,89 @@ html:has(dialog.lightbox[open]) {
   overflow: hidden;
 }
 
+/* ==========================================================================
+   Page loader — minimal entrance animation on every page load
+   Cut-corner mark draws in, fills, overshoots, then fades out.
+   Progressive enhancement: respects prefers-reduced-motion.
+   ========================================================================== */
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loader-mark {
+    width: 48px;
+    height: 48px;
+    animation: loader-scale 250ms ease-in-out both;
+    overflow: visible;
+  }
+
+  .loader-stroke {
+    fill: none;
+    stroke: var(--accent-2);
+    stroke-width: 4;
+    stroke-linecap: square;
+    stroke-linejoin: bevel;
+    stroke-dasharray: 470;
+    stroke-dashoffset: 470;
+    opacity: 0;
+    transition: opacity 150ms ease;
+    transform: translate(12px, 12px);
+  }
+
+  .loader-mark.is-loading .loader-stroke {
+    opacity: 1;
+    animation: loader-stroke-loop 1.5s linear infinite;
+  }
+
+  .loader-outline {
+    stroke: var(--accent);
+    stroke-width: 12;
+    fill: none;
+    stroke-linecap: square;
+    stroke-linejoin: bevel;
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    animation: loader-draw 125ms ease-out forwards;
+  }
+
+  .loader-fill {
+    fill: var(--accent);
+    opacity: 0;
+    animation: loader-fill-in 125ms ease-out 125ms forwards;
+  }
+
+  @keyframes loader-draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes loader-fill-in {
+    to { opacity: 1; }
+  }
+
+  @keyframes loader-scale {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes loader-stroke-loop {
+    to { stroke-dashoffset: -470; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader {
+    display: none;
+  }
+}
+
 img,
 svg,
 video {
@@ -889,6 +972,7 @@ p {
 
 .under-construction .display {
   margin-bottom: var(--sp-5);
+  font-size: min(var(--display), 10vw);
 }
 
 .under-construction .lede {

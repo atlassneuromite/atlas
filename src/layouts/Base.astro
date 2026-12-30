@@ -73,6 +73,13 @@ const ogImage = new URL('/og.png', Astro.site);
   </head>
 
   <body>
+    <div class="page-loader" id="page-loader">
+      <svg class="loader-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <path class="loader-outline" d="M0 0 L102 0 L120 18 L120 120 L0 120 Z" />
+        <path class="loader-fill" d="M0 0 L102 0 L120 18 L120 120 L0 120 Z" />
+        <path class="loader-stroke" d="M0 0 L102 0 L120 18 L120 120 L0 120 Z" />
+      </svg>
+    </div>
     <a class="skip" href="#main">Skip to content</a>
     <Nav />
     <main id="main">
@@ -80,5 +87,72 @@ const ogImage = new URL('/og.png', Astro.site);
     </main>
     <Footer />
     <Lightbox />
+    <script is:inline>
+      (function () {
+        var loader = document.getElementById('page-loader');
+        if (!loader) return;
+        var mark = loader.querySelector('.loader-mark');
+        if (!mark) return;
+
+        var minTime = 250;
+        var start = Date.now();
+        var loadReady = false;
+        var fontReady = false;
+        var safetyTimer;
+
+        function removeLoader() {
+          mark.classList.remove('is-loading');
+          var elapsed = Date.now() - start;
+          var remaining = Math.max(0, minTime - elapsed);
+          setTimeout(function () {
+            loader.style.opacity = '0';
+            loader.style.transition = 'opacity 250ms ease-in';
+            setTimeout(function () { loader.remove(); }, 250);
+          }, remaining);
+        }
+
+        function tryRemove() {
+          if (loadReady && fontReady) {
+            clearTimeout(safetyTimer);
+            removeLoader();
+          }
+        }
+
+        // After entry animation completes, show spin ring if still loading
+        setTimeout(function () {
+          if (!loadReady || !fontReady) {
+            mark.classList.add('is-loading');
+          }
+        }, 250);
+
+        // Wait for all resources (images, stylesheets, etc.) to finish loading
+        if (document.readyState === 'complete') {
+          loadReady = true;
+          tryRemove();
+        } else {
+          window.addEventListener('load', function () {
+            loadReady = true;
+            tryRemove();
+          });
+        }
+
+        // Wait for web fonts (Archivo, Space Grotesk, JetBrains Mono)
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () {
+            fontReady = true;
+            tryRemove();
+          });
+        } else {
+          fontReady = true;
+        }
+
+        // Safety net: never block longer than 3 seconds
+        safetyTimer = setTimeout(function () {
+          loadReady = true;
+          fontReady = true;
+          tryRemove();
+        }, 3000);
+      })();
+    </script>
   </body>
 </html>
