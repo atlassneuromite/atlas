@@ -4,18 +4,24 @@ import ProjectMedia from '../components/ProjectMedia.astro';
 import type { CollectionEntry } from 'astro:content';
 import tokensCss from '../styles/tokens.css?raw';
 
-function readTokens(source: string, block: RegExp): Record<string, string> {
+function readTokens(source: string, block: RegExp): { tokens: Record<string, string>; valid: boolean } {
   const match = source.match(block);
   const tokens: Record<string, string> = {};
-  if (!match) return {};
+  if (!match) return { tokens, valid: false };
   for (const [, name, value] of match[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
     tokens[name] = value.trim().toUpperCase();
   }
-  return tokens;
+  const valid = Object.keys(tokens).length > 0;
+  return { tokens, valid };
 }
 
-const lightValues = readTokens(tokensCss, /:root\s*\{([^}]*)\}/);
-const darkValues = readTokens(tokensCss, /:root\[data-theme='dark'\]\s*\{([^}]*)\}/);
+const lightResult = readTokens(tokensCss, /:root\s*\{([^}]*)\}/);
+const darkResult = readTokens(tokensCss, /:root\[data-theme='dark'\]\s*\{([^}]*)\}/);
+
+const tokensValid = lightResult.valid && darkResult.valid;
+
+const lightValues = lightResult.tokens;
+const darkValues = darkResult.tokens;
 
 const lightSwatches = [
   { name: '--bg', note: 'paper' },
@@ -26,7 +32,7 @@ const lightSwatches = [
   { name: '--line', note: 'border' },
   { name: '--accent', note: 'cobalt' },
   { name: '--accent-2', note: 'magenta' },
-].map((swatch) => ({ ...swatch, value: lightValues[swatch.name] ?? '' }));
+].map((swatch) => ({ ...swatch, value: lightResult.tokens[swatch.name] ?? '' }));
 
 const darkSwatches = [
   { name: '--bg', note: 'navy' },
@@ -37,7 +43,7 @@ const darkSwatches = [
   { name: '--line', note: 'border' },
   { name: '--accent', note: 'cyan' },
   { name: '--accent-2', note: 'pink' },
-].map((swatch) => ({ ...swatch, value: darkValues[swatch.name] ?? '' }));
+].map((swatch) => ({ ...swatch, value: darkResult.tokens[swatch.name] ?? '' }));
 
 const durations = [
   { token: '--dur-1', value: '120ms', use: 'hover / color' },
@@ -79,6 +85,14 @@ const sampleMedia: CollectionEntry<'projects'>['data']['media'] = [
       One system, two modes. Toggle the theme in the nav to see the same tokens re-lit. This page
       is the visual QA surface for the brand.
     </p>
+    {!tokensValid && (
+      <div class="sg-note error-note">
+        <strong>Token parse warning.</strong> Could not read design tokens from
+        <code>src/styles/tokens.css</code>. Color swatches below will appear blank until the token
+        file is fixed. Check that <code>:root</code> and <code>:root[data-theme='dark']</code>
+        contain valid custom-property declarations.
+      </div>
+    )}
   </header>
 
   <section class="section container">
@@ -230,5 +244,18 @@ const sampleMedia: CollectionEntry<'projects'>['data']['media'] = [
 
   .sg-media {
     max-width: 940px;
+  }
+
+  .error-note {
+    margin-top: var(--sp-5);
+    padding: var(--sp-4);
+    border: 1px solid var(--accent-2);
+    background: color-mix(in srgb, var(--accent-2) 10%, transparent);
+    color: var(--accent-2);
+  }
+
+  .error-note strong {
+    display: block;
+    margin-bottom: var(--sp-1);
   }
 </style>
