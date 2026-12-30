@@ -46,7 +46,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   const KEY = 'atlas-theme';
 
   const current = () =>
-    root.dataset.theme === 'dark' ? 'dark' : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    root.dataset.theme === 'dark'
+      ? 'dark'
+      : root.dataset.theme === 'light'
+        ? 'light'
+        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
   const syncMeta = () => {
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -69,11 +73,16 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   };
 
   const applyToggle = () => {
-    const isDark = current() === 'dark';
-    const target = isDark ? '' : 'dark';
-    root.dataset.theme = target;
+    const currentTheme = root.dataset.theme;
+    if (currentTheme === 'dark') {
+      root.dataset.theme = ''; // dark → follow system
+    } else if (currentTheme === 'light') {
+      root.dataset.theme = 'dark'; // light → dark
+    } else {
+      root.dataset.theme = 'light'; // system → light
+    }
     try {
-      if (target) localStorage.setItem(KEY, target);
+      if (root.dataset.theme) localStorage.setItem(KEY, root.dataset.theme);
       else localStorage.removeItem(KEY);
     } catch {}
     sync();
